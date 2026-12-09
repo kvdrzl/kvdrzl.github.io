@@ -97,6 +97,21 @@ section+section{border-top:1px solid var(--line)}
 .ev .y{font-family:var(--f-mono);font-weight:600;color:var(--red-ink);padding-top:2px;text-align:right}
 .ev h3{margin-bottom:4px}
 .ev p{color:var(--muted)}
+.ev{cursor:pointer;outline:none}
+.ev>div{border-radius:12px;padding:6px 12px 8px;margin:-6px -12px -8px;transition:background .3s ease,box-shadow .3s ease}
+.ev h3{display:flex;align-items:center;gap:8px}
+.ev h3::after{content:"+";font-family:var(--f-mono);font-size:.8rem;font-weight:600;color:var(--red-ink);border:1px solid var(--line);border-radius:999px;width:20px;height:20px;display:inline-grid;place-items:center;transition:transform .35s ease}
+.more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+.more>div{overflow:hidden;min-height:0}
+.more ul{margin:12px 0 0;padding-left:18px;display:grid;gap:8px;color:var(--ink);font-size:.95rem}
+.more li::marker{color:var(--red)}
+.more .did{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--gold-soft);color:var(--ink);font-size:.9rem}
+.more .did b{color:var(--gold)}
+.ev:hover .more{grid-template-rows:1fr;opacity:1}.ev:hover>div{background:var(--paper);box-shadow:0 12px 30px -20px rgba(21,32,43,.55)}.ev:hover h3::after{transform:rotate(45deg)}
+.ev:focus-visible .more,.ev.open .more{grid-template-rows:1fr;opacity:1}
+.ev:focus-visible>div,.ev.open>div{background:var(--paper);box-shadow:0 12px 30px -20px rgba(21,32,43,.55)}
+.ev.open h3::after{transform:rotate(45deg)}
+.ev::before{transition:transform .3s ease,background .3s ease}
 @media (max-width:520px){.tl::before{left:58px}.ev{grid-template-columns:46px 1fr;gap:28px}.ev::before{left:53px}.ev .y{font-size:.85rem}}
 
 /* sights */
@@ -420,15 +435,49 @@ tr.is-next td.left{color:var(--red-ink);font-weight:600}
 </div></section>
 
 <section id="history"><div class="wrap">
-  <div class="head"><span class="eyebrow">Geschichte</span><h2>Daten, die Stans geprägt haben</h2></div>
+  <div class="head"><span class="eyebrow">Geschichte</span><h2>Daten, die Stans geprägt haben</h2><p class="lead">Fahren Sie mit der Maus über ein Ereignis (oder tippen Sie darauf), um mehr zu erfahren.</p></div>
   <div class="tl">
-    <div class="ev"><span class="y">12. Jh.</span><div><h3>Romanischer Glockenturm</h3><p>Der älteste Teil der Pfarrkirche. Er blieb beim barocken Neubau der Kirche erhalten.</p></div></div>
-    <div class="ev"><span class="y">1386</span><div><h3>Arnold von Winkelried</h3><p>Der Überlieferung nach warf sich der Stanser in der Schlacht bei Sempach in die habsburgischen Spiesse und öffnete seinen Mitstreitern eine Gasse. Seither gilt er in der ganzen Schweiz als Sinnbild der Aufopferung.</p></div></div>
-    <div class="ev"><span class="y">1481</span><div><h3>Stanser Verkommnis</h3><p>An der Tagsatzung in Stans drohte die Eidgenossenschaft zu zerbrechen. Der Rat des Einsiedlers Niklaus von Flüe ermöglichte das Stanser Verkommnis, und Freiburg und Solothurn wurden in den Bund aufgenommen.</p></div></div>
-    <div class="ev"><span class="y">1641</span><div><h3>Barocke Pfarrkirche</h3><p>1641–1647 entstand die heutige Kirche St. Peter und Paul, einer der bedeutendsten frühbarocken Kirchenbauten der Schweiz.</p></div></div>
-    <div class="ev"><span class="y">1798</span><div><h3>Franzosenüberfall und Pestalozzi</h3><p>Nidwalden verweigerte den Eid auf die Helvetische Republik, im September verwüsteten französische Truppen das Tal. Danach gründete der Pädagoge Johann Heinrich Pestalozzi in Stans ein Waisenhaus.</p></div></div>
-    <div class="ev"><span class="y">1865</span><div><h3>Winkelried-Denkmal</h3><p>Der Bildhauer Ferdinand Schlöth schuf das Denkmal in Rom aus Carrara-Marmor. Es wurde nach Stans gebracht und auf dem Dorfplatz aufgestellt.</p></div></div>
-    <div class="ev"><span class="y">1893</span><div><h3>Stanserhorn-Bahn</h3><p>Die historische Standseilbahn wird eröffnet. 2012 kam die CabriO dazu, die weltweit erste Doppelstock-Luftseilbahn mit offenem Oberdeck.</p></div></div>
+    <div class="ev"><span class="y">12. Jh.</span><div><h3>Romanischer Glockenturm</h3><p>Der älteste Teil der Pfarrkirche. Er blieb beim barocken Neubau der Kirche erhalten.</p><div class="more"><div><ul>
+      <li>Der Turm stammt noch von der mittelalterlichen Vorgängerkirche. Typisch romanisch sind die gekuppelten Schallfenster mit kleinen Säulen, hinter denen die Glocken hängen.</li>
+      <li>Als man im 17. Jahrhundert die alte Kirche abbrach, liess man den Turm stehen und baute die neue Barockkirche direkt an ihn an. Deshalb passen Turm und Kirche stilistisch nicht ganz zusammen.</li>
+      <li>Der Turm ist damit rund 500 Jahre älter als das Kirchenschiff daneben und das älteste Bauwerk am Dorfplatz.</li>
+    </ul><p class="did"><b>Schon gewusst?</b> Die Pfarrei Stans war im Mittelalter die Mutterpfarrei für einen grossen Teil Nidwaldens.</p></div></div></div></div>
+    <div class="ev"><span class="y">1386</span><div><h3>Arnold von Winkelried</h3><p>Der Überlieferung nach warf sich der Stanser in der Schlacht bei Sempach in die habsburgischen Spiesse und öffnete seinen Mitstreitern eine Gasse. Seither gilt er in der ganzen Schweiz als Sinnbild der Aufopferung.</p><div class="more"><div><ul>
+      <li>Die Schlacht bei Sempach fand am 9. Juli 1386 statt. Die Eidgenossen besiegten das Ritterheer von Herzog Leopold III. von Österreich, der selbst in der Schlacht fiel.</li>
+      <li>Der Legende nach rief Winkelried «Sorget für mein Weib und meine Kinder!», packte so viele feindliche Spiesse wie möglich und riss sie mit seinem Körper zu Boden.</li>
+      <li>Die Geschichte taucht erst in Chroniken aus dem 15. und 16. Jahrhundert auf. Ob es Winkelried wirklich gab, ist unter Historikern bis heute umstritten.</li>
+      <li>Das Winkelriedhaus in Stans, ein Herrenhaus aus dem 16. Jahrhundert, trägt seinen Namen und ist heute Teil des Nidwaldner Museums.</li>
+    </ul><p class="did"><b>Schon gewusst?</b> Die Schlacht wird jedes Jahr mit einer Schlachtjahrzeit bei Sempach gefeiert.</p></div></div></div></div>
+    <div class="ev"><span class="y">1481</span><div><h3>Stanser Verkommnis</h3><p>An der Tagsatzung in Stans drohte die Eidgenossenschaft zu zerbrechen. Der Rat des Einsiedlers Niklaus von Flüe ermöglichte das Stanser Verkommnis, und Freiburg und Solothurn wurden in den Bund aufgenommen.</p><div class="more"><div><ul>
+      <li>Nach den Burgunderkriegen stritten die Städte Zürich, Bern und Luzern mit den Länderorten Uri, Schwyz und Unterwalden um die Kriegsbeute und um die Macht im Bund.</li>
+      <li>Die Städte wollten Freiburg und Solothurn aufnehmen, die Länder fürchteten eine Übermacht der Städte. Ein Bürgerkrieg schien möglich.</li>
+      <li>Im Dezember 1481 brachte der Stanser Pfarrer Heini Amgrund den Rat von Niklaus von Flüe (Bruder Klaus) aus dem Ranft nach Stans. Danach einigten sich die Orte am 22. Dezember.</li>
+      <li>Das Stanser Verkommnis regelte den Landfrieden zwischen den Orten. Freiburg und Solothurn wurden als 9. und 10. Ort in die Eidgenossenschaft aufgenommen.</li>
+    </ul><p class="did"><b>Schon gewusst?</b> Bruder Klaus wurde 1947 heiliggesprochen und gilt als Schutzpatron der Schweiz.</p></div></div></div></div>
+    <div class="ev"><span class="y">1641</span><div><h3>Barocke Pfarrkirche</h3><p>1641–1647 entstand die heutige Kirche St. Peter und Paul, einer der bedeutendsten frühbarocken Kirchenbauten der Schweiz.</p><div class="more"><div><ul>
+      <li>Die Kirche ist den Aposteln Petrus und Paulus geweiht. Sie wurde in nur sechs Jahren gebaut und 1647 fertiggestellt.</li>
+      <li>Innen ist sie hell und weiss gehalten, mit reichem Stuck, mehreren Altären und einer prächtigen Kanzel. Die Ausstattung kam in den Jahrzehnten nach dem Bau dazu.</li>
+      <li>Sie gehört zu den frühesten grossen Barockkirchen der Schweiz und diente vielen späteren Kirchen der Region als Vorbild.</li>
+      <li>Zusammen mit dem romanischen Turm und dem Winkelried-Denkmal prägt sie bis heute den Dorfplatz.</li>
+    </ul><p class="did"><b>Schon gewusst?</b> Die Kirche ist ein Kulturgut von nationaler Bedeutung.</p></div></div></div></div>
+    <div class="ev"><span class="y">1798</span><div><h3>Franzosenüberfall und Pestalozzi</h3><p>Nidwalden verweigerte den Eid auf die Helvetische Republik, im September verwüsteten französische Truppen das Tal. Danach gründete der Pädagoge Johann Heinrich Pestalozzi in Stans ein Waisenhaus.</p><div class="more"><div><ul>
+      <li>Nach dem Einmarsch der Franzosen 1798 sollte die ganze Schweiz auf die neue Verfassung der Helvetischen Republik schwören. Das katholische Nidwalden lehnte ab.</li>
+      <li>Am 9. September 1798 griffen französische Truppen unter General Schauenburg an. Rund 400 Nidwaldnerinnen und Nidwaldner kamen ums Leben, viele Dörfer und Häuser brannten nieder. Man spricht von den «Schreckenstagen».</li>
+      <li>Zurück blieben zahlreiche Waisenkinder. Ende 1798 übernahm Johann Heinrich Pestalozzi in Stans ein Waisenhaus und betreute dort bis zu 80 Kinder fast allein.</li>
+      <li>Schon im Juni 1799 musste er wieder gehen, weil das Gebäude als Lazarett gebraucht wurde. Seine Erfahrungen schrieb er im berühmten «Stanser Brief» nieder.</li>
+    </ul><p class="did"><b>Schon gewusst?</b> Der Stanser Brief gilt als einer der wichtigsten Texte der Pädagogik und wird bis heute in der Lehrerausbildung gelesen.</p></div></div></div></div>
+    <div class="ev"><span class="y">1865</span><div><h3>Winkelried-Denkmal</h3><p>Der Bildhauer Ferdinand Schlöth schuf das Denkmal in Rom aus Carrara-Marmor. Es wurde nach Stans gebracht und auf dem Dorfplatz aufgestellt.</p><div class="more"><div><ul>
+      <li>Ferdinand Schlöth stammte aus Basel und arbeitete viele Jahre als Bildhauer in Rom.</li>
+      <li>Das Denkmal wurde mit Spenden aus der ganzen Schweiz finanziert und 1865 mit einem grossen Volksfest eingeweiht.</li>
+      <li>Es zeigt Winkelried im Moment des Opfers: Er umfasst die feindlichen Spiesse, während ein Mitkämpfer über ihn hinweg nach vorne stürmt.</li>
+      <li>Im 19. Jahrhundert suchte die junge Schweiz nach gemeinsamen Helden. Winkelried wurde so zu einer Nationalfigur, ähnlich wie Wilhelm Tell.</li>
+    </ul></div></div></div></div>
+    <div class="ev"><span class="y">1893</span><div><h3>Stanserhorn-Bahn</h3><p>Die historische Standseilbahn wird eröffnet. 2012 kam die CabriO dazu, die weltweit erste Doppelstock-Luftseilbahn mit offenem Oberdeck.</p><div class="more"><div><ul>
+      <li>Gebaut wurde die Bahn von den Hotelpionieren Franz Josef Bucher und Josef Durrer, die auch das Bürgenstock-Resort erschlossen. Eröffnet wurde sie im August 1893.</li>
+      <li>Ursprünglich führte eine Standseilbahn in drei Abschnitten bis fast zum Gipfel. Oben stand ein grosses Hotel.</li>
+      <li>1970 setzte ein Blitzschlag das Hotel und die obere Station in Brand. Die oberen Abschnitte wurden durch eine Luftseilbahn ersetzt. Die unterste Standseilbahn mit ihren historischen Wagen fährt bis heute.</li>
+      <li>Seit 2012 fährt die CabriO von der Mittelstation bis zum Gipfel. Auf ihrem offenen Oberdeck stehen bis zu 30 Personen unter freiem Himmel.</li>
+    </ul><p class="did"><b>Schon gewusst?</b> Vom Gipfel des Stanserhorns sieht man an klaren Tagen zehn Seen und über 100 Kilometer Alpenkette.</p></div></div></div></div>
   </div>
 </div></section>
 
@@ -626,7 +675,7 @@ document.getElementById('events').innerHTML=EV.map(e=>`<div class="e"><span clas
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NS='http://www.w3.org/2000/svg';
 // ---- village: houses sit on the ground line, windows light up at night ----
-(()=>{const g=document.getElementById('village');if(!g)return;
+const VIL=(()=>{const g=document.getElementById('village');if(!g)return null;
  const GP=[[0,395],[200,385],[420,392],[640,380],[860,390],[1200,382]];
  const gy=x=>{for(let i=1;i<GP.length;i++)if(x<=GP[i][0]){const [x0,y0]=GP[i-1],[x1,y1]=GP[i];return y0+(y1-y0)*(x-x0)/(x1-x0);}return 382;};
  // x, width, wall height, roof height, kind
@@ -642,7 +691,46 @@ const NS='http://www.w3.org/2000/svg';
   const cols=Math.max(1,Math.floor((w-4)/9)),rows=h>=20?2:1,gx=(w-cols*4)/(cols+1);
   for(let rr=0;rr<rows;rr++)for(let c=0;c<cols;c++){const th=(.4+((k++*37)%45)/100).toFixed(2);
    wins+=`<rect class="win" data-th="${th}" x="${(x+gx+c*(4+gx)).toFixed(1)}" y="${top+4+rr*8}" width="4" height="4.5" rx=".6"/>`;}});
- g.innerHTML=`<g fill="var(--red)" opacity=".92">${walls}</g><g class="wins">${wins}</g><g fill="#fff">${smoke}</g>`;})();
+ g.innerHTML=`<g fill="var(--red)" opacity=".92">${walls}</g><g class="wins">${wins}</g><g fill="#fff">${smoke}</g><g id="people"></g>`;
+ return {gy,doors:H.filter(h=>h[4]!=='church').map(([x,w])=>x+w/2)};})();
+// ---- timeline: tap / Enter opens the details (hover does it on desktop) ----
+document.querySelectorAll('.ev').forEach(ev=>{ev.tabIndex=0;ev.setAttribute('role','button');ev.setAttribute('aria-expanded','false');
+ const tg=()=>{const o=ev.classList.toggle('open');ev.setAttribute('aria-expanded',String(o));};
+ ev.addEventListener('click',e=>{if(!e.target.closest('a'))tg();});
+ ev.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}});});
+// ---- little people: stroll by day; at night most go home, 3–4 keep walking with a lantern ----
+const PEOPLE=(()=>{const g=document.getElementById('people');if(!VIL||!g)return null;
+ const COLORS=['#15202b','#2b3a55','#3d2b1f','#1f3d2b','#4a1f2b'];
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ const list=[];const N=16;
+ for(let i=0;i<N;i++){const home=VIL.doors[(i*7)%VIL.doors.length];
+  const el=document.createElementNS(NS,'g');el.setAttribute('class','person');
+  const c=COLORS[i%COLORS.length];
+  el.innerHTML=`<circle class="lamp" cx="3" cy="-6" r="5" fill="#ffd66b" opacity="0"/><path class="legs" d="M0 -4 L-1.5 0 M0 -4 L1.5 0" stroke="${c}" stroke-width="1.2" stroke-linecap="round" fill="none"/><path class="arms" d="M0 -7.4 L-1.4 -5 M0 -7.4 L1.4 -5" stroke="${c}" stroke-width="1" stroke-linecap="round" fill="none"/><rect x="-1.1" y="-8" width="2.2" height="4.4" rx="1" fill="${c}"/><circle cx="0" cy="-9.6" r="1.5" fill="${c}"/>`;
+  g.appendChild(el);
+  const stroller=i<4; // these keep walking at night
+  list.push({el,legs:el.querySelector('.legs'),arms:el.querySelector('.arms'),lamp:el.querySelector('.lamp'),home,stroller,
+   x:home+rnd(-40,40),tx:home,speed:rnd(7,13),phase:rnd(0,6),wait:rnd(0,2),inside:false,alpha:1,
+   goTh:rnd(.35,.6),outTh:rnd(.1,.3),scale:rnd(1.05,1.3)});}
+ const pick=p=>{const r=p.stroller?160:70;p.tx=Math.max(14,Math.min(1186,p.home+rnd(-r,r)));};
+ list.forEach(pick);
+ function step(dt,n){for(const p of list){
+   const wantHome=!p.stroller&&n>p.goTh, wantOut=n<p.outTh||p.stroller;
+   if(p.inside){if(wantOut&&!wantHome){p.inside=false;p.x=p.home;p.wait=rnd(0,1.5);pick(p);}else{p.el.style.opacity=0;continue;}}
+   if(wantHome)p.tx=p.home;
+   let moving=false;
+   if(p.wait>0)p.wait-=dt;else{const d=p.tx-p.x;
+    if(Math.abs(d)<.6){if(wantHome){p.alpha-=dt*1.6;if(p.alpha<=0){p.alpha=0;p.inside=true;}}else{p.wait=rnd(.8,3.5);pick(p);}}
+    else{p.x+=Math.sign(d)*Math.min(Math.abs(d),p.speed*dt);moving=true;p.dir=Math.sign(d);}}
+   if(!wantHome&&p.alpha<1)p.alpha=Math.min(1,p.alpha+dt*1.6);
+   p.phase+=dt*(moving?9:0);
+   const s=moving?Math.sin(p.phase)*1.7:0,a=moving?Math.sin(p.phase)*1.3:0;
+   p.legs.setAttribute('d',`M0 -4 L${(-s).toFixed(2)} 0 M0 -4 L${s.toFixed(2)} 0`);
+   p.arms.setAttribute('d',`M0 -7.4 L${a.toFixed(2)} -5 M0 -7.4 L${(-a).toFixed(2)} -5`);
+   const y=VIL.gy(p.x)+6;const bob=moving?Math.abs(Math.sin(p.phase))*.5:0;
+   p.el.setAttribute('transform',`translate(${p.x.toFixed(1)} ${(y-bob).toFixed(1)}) scale(${(p.dir<0?-1:1)*p.scale} ${p.scale})`);
+   p.el.style.opacity=p.alpha;p.lamp.setAttribute('opacity',p.stroller?(n*.55).toFixed(2):'0');}}
+ step(0,0);return {step};})();
 // ---- stars ----
 (()=>{const g=document.getElementById('stars');if(!g)return;let s='';
  for(let i=0;i<60;i++){const x=(i*197+53)%1200,y=(i*89+17)%240,r=(.6+((i*13)%10)/10).toFixed(1);s+=`<circle class="star" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${-(i%7)*.45}s"/>`;}
@@ -664,8 +752,9 @@ const NS='http://www.w3.org/2000/svg';
    if(ps>=0&&ps<=1){const [x,y]=arc(ps,380,300);sun.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);}else sun.setAttribute('transform','translate(-300 -300)');
    const pm=(t-.5)/.5;if(pm>=0&&pm<=1){const [x,y]=arc(pm,390,280);moon.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);}else moon.setAttribute('transform','translate(-300 -300)');
    stars.setAttribute('opacity',(n*n).toFixed(3));
-   for(const w of wins){const on=n>+w.dataset.th;if(on!==w._on){w._on=on;w.classList.toggle('on',on);}}}
-  requestAnimationFrame(frame);}
+   for(const w of wins){const on=n>+w.dataset.th;if(on!==w._on){w._on=on;w.classList.toggle('on',on);}}
+   if(PEOPLE)PEOPLE.step(Math.min(.1,(now-(frame.last||now))/1000),n);}
+  frame.last=now;requestAnimationFrame(frame);}
  if(reduce)return;
  if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(hero);
  requestAnimationFrame(frame);})();
