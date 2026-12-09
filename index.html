@@ -238,6 +238,26 @@ a.tr:hover .train::after{animation:chug .9s ease-in-out infinite alternate}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .stat b{transition:color .3s}
 .stat:hover b{color:var(--red-ink)}
+/* live countdowns */
+.clock{display:flex;gap:8px;align-items:flex-end}
+.clock .u2{display:grid;justify-items:center;gap:2px;min-width:58px;background:var(--snow);border:1px solid var(--line);border-radius:10px;padding:8px 6px 6px}
+.clock .u2 b{font-family:var(--f-display);font-size:1.9rem;font-weight:900;line-height:1;color:var(--red-ink);font-variant-numeric:tabular-nums;display:inline-block}
+.clock .u2 small{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.clock .u2 b.tick{animation:tick .35s ease}
+@keyframes tick{from{transform:translateY(-35%);opacity:.2}to{transform:none;opacity:1}}
+.clock .sep{font-family:var(--f-display);font-weight:900;color:var(--muted);padding-bottom:22px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.next .info{display:grid;gap:2px}
+.ferien-next{margin-bottom:22px;border-left-color:var(--pine)}
+.ferien-next .clock .u2 b{color:var(--pine)}
+.ferien-next.running{border-left-color:var(--gold)}
+.ferien-next.running .clock .u2 b{color:var(--gold)}
+td.left{font-family:var(--f-mono);font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+tr.is-next td.left{color:var(--red-ink);font-weight:600}
+.fe .live{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--pine);font-weight:600}
+.fe.now .live{color:var(--gold)}
+@media (max-width:520px){.clock{gap:4px}.clock .u2{min-width:48px}.clock .u2 b{font-size:1.5rem}.clock .sep{display:none}}
+.next .cd{animation:none}
 @media (prefers-reduced-motion: reduce){.anim .rv,.anim .tl::before,.anim .ev::before{opacity:1!important;transform:none!important}.cl,.bd,.sun{display:none}}
 </style>
 
@@ -375,7 +395,7 @@ a.tr:hover .train::after{animation:chug .9s ease-in-out infinite alternate}
     </div>
   </div>
   <div class="table-wrap"><table>
-    <thead><tr><th>Datum</th><th>Feiertag</th><th>Art</th></tr></thead>
+    <thead><tr><th>Datum</th><th>Feiertag</th><th>Art</th><th>Noch</th></tr></thead>
     <tbody id="hol"></tbody>
   </table></div>
   <p class="note">Die Liste umfasst 14 Feiertage pro Jahr gemäss kantonalem Feiertagskalender. Vor wichtigen Planungen bitte die aktuelle Liste auf <a href="https://www.nw.ch" target="_blank" rel="noopener">nw.ch</a> prüfen. Der 1. August ist der einzige eidgenössisch festgelegte Feiertag.</p>
@@ -383,6 +403,7 @@ a.tr:hover .train::after{animation:chug .9s ease-in-out infinite alternate}
 
 <section id="school"><div class="wrap">
   <div class="head"><span class="eyebrow">Schulferien</span><h2>Schulferien 2026/27</h2><p class="lead">Die Schule Stans richtet sich nach dem kantonalen Ferienplan von Nidwalden. Grün sind die Ferien, gelb die kurzen Brücken über die Feiertage.</p></div>
+  <div class="next ferien-next" id="fnext" aria-live="off"></div>
   <div class="bar-wrap"><div class="bar" id="bar" role="img" aria-label="Ferienübersicht August 2026 bis August 2027"></div></div>
   <div class="ferien" id="ferien"></div>
   <p class="note">Quelle: Ferienplan <a href="https://www.schule-stans.ch/ferienplan" target="_blank" rel="noopener">schule-stans.ch/ferienplan</a>. Einzelne Schulen können zusätzliche freie Tage haben, bitte direkt bei der Schule nachfragen.</p>
@@ -465,12 +486,25 @@ function holidays(y){const e=easter(y);return [
 const TYPE={nat:['national','p-nat'],cat:['katholisch','p-cat'],chr:['christlich','p-chr'],sec:['traditionell','p-sec']};
 const all=[...holidays(today.getFullYear()),...holidays(today.getFullYear()+1)];
 const nx=all.find(h=>h[0]>=today);
-function renderNext(){const el=document.getElementById('next');if(!nx){el.textContent='';return;}const n=days(today,nx[0]);
- el.innerHTML=`<div class="cd">${n===0?'Heute':n}<small>${n===0?'':(n===1?'Tag bis zum Feiertag':'Tage bis zum Feiertag')}</small></div><div><div class="eyebrow">Nächster Feiertag</div><b style="font-size:1.15rem">${nx[1]}</b><div style="color:var(--muted)">${nx[2]} · ${WD[nx[0].getDay()]}, ${fmt(nx[0])} ${nx[0].getFullYear()}</div></div>`;}
+const CLOCK=`<div class="clock" aria-hidden="true"><div class="u2"><b data-k="d">0</b><small>Tage</small></div><span class="sep">:</span><div class="u2"><b data-k="h">00</b><small>Std</small></div><span class="sep">:</span><div class="u2"><b data-k="m">00</b><small>Min</small></div><span class="sep">:</span><div class="u2"><b data-k="s">00</b><small>Sek</small></div></div>`;
+function renderNext(){const el=document.getElementById('next');if(!nx){el.textContent='';return;}
+ el.innerHTML=`${CLOCK}<div class="info"><div class="eyebrow">Nächster Feiertag · noch</div><b style="font-size:1.15rem">${nx[1]}</b><div style="color:var(--muted)">${nx[2]} · ${WD[nx[0].getDay()]}, ${fmt(nx[0])} ${nx[0].getFullYear()}</div></div>`;
+ el.dataset.t=+nx[0];}
 function renderYear(y){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.y===y)));
  document.getElementById('hol').innerHTML=holidays(y).map(h=>{const past=h[0]<today,isN=nx&&+h[0]===+nx[0];const [tn,tc]=TYPE[h[3]];
-  return `<tr class="${past?'past':''} ${isN?'is-next':''}"><td class="d">${WD[h[0].getDay()]} ${fmtS(h[0])}</td><td><b>${h[1]}</b><span class="de">${h[2]}${isN?' · nächster Feiertag':''}${past?' · vorbei':''}</span></td><td><span class="pill ${tc}">${tn}</span></td></tr>`;}).join('');
+  return `<tr class="${past?'past':''} ${isN?'is-next':''}"><td class="d">${WD[h[0].getDay()]} ${fmtS(h[0])}</td><td><b>${h[1]}</b><span class="de">${h[2]}${isN?' · nächster Feiertag':''}${past?' · vorbei':''}</span></td><td><span class="pill ${tc}">${tn}</span></td><td class="left" data-t="${+h[0]}">${past?'vorbei':''}</td></tr>`;}).join('');
+ tickAll();
  try{localStorage.setItem('stans-year',y)}catch(e){}}
+// live countdowns (update every second)
+function pad(n){return String(n).padStart(2,'0');}
+function split(ms){const s=Math.max(0,Math.floor(ms/1000));return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};}
+const hms=p=>`${p.d} T ${pad(p.h)}:${pad(p.m)}:${pad(p.s)}`;
+function tickAll(){const now=Date.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('.next[data-t]').forEach(el=>{const p=split(+el.dataset.t-now),v={d:String(p.d),h:pad(p.h),m:pad(p.m),s:pad(p.s)};
+  el.querySelectorAll('[data-k]').forEach(b=>{const nv=v[b.dataset.k];if(b.textContent!==nv){b.textContent=nv;if(!still){b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick');}}});});
+ document.querySelectorAll('td.left[data-t]').forEach(td=>{const dl=+td.dataset.t-now;td.textContent=dl<=-864e5?'vorbei':dl<=0?'heute':hms(split(dl));});
+ document.querySelectorAll('.fe .live').forEach(el=>{const s=+el.dataset.s,e=+el.dataset.e;el.textContent=now>=e?'vorbei':now>=s?`laufen · noch ${hms(split(e-now))}`:`beginnen in ${hms(split(s-now))}`;});}
+setInterval(tickAll,1000);
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>renderYear(+b.dataset.y)));
 let y0=today.getFullYear();try{const s=+localStorage.getItem('stans-year');if(s>=2026&&s<=2028)y0=s;}catch(e){}
 if(y0<2026||y0>2028)y0=2026;
@@ -487,8 +521,14 @@ const F=[
  ['Fronleichnamsbrücke','Do–So',D(2027,5,27),D(2027,5,30),1],
  ['Sommerferien','6 Wochen',D(2027,7,3),D(2027,8,15),0]];
 document.getElementById('ferien').innerHTML=F.map(f=>{const len=days(f[2],f[3])+1;const now=today>=f[2]&&today<=f[3],done=today>f[3];
- const st=now?'laufen gerade':done?'vorbei':`in ${days(today,f[2])} Tagen`;
- return `<div class="fe ${now?'now':''} ${done?'done':''}"><div class="n"><b>${f[0]}</b><em>${len} Tage</em></div><div class="dt">${fmtS(f[2])} – ${fmtS(f[3])}</div><div class="st">${f[1]} · ${st}</div></div>`;}).join('');
+ return `<div class="fe ${now?'now':''} ${done?'done':''}"><div class="n"><b>${f[0]}</b><em>${len} Tage</em></div><div class="dt">${fmtS(f[2])} – ${fmtS(f[3])}</div><div class="st">${f[1]}</div><div class="live" data-s="${+f[2]}" data-e="${+add(f[3],1)}"></div></div>`;}).join('');
+// big countdown to the next (or current) school holidays
+(()=>{const el=document.getElementById('fnext');const n=new Date();
+ const cur=F.find(f=>n>=f[2]&&n<add(f[3],1)),nxt=F.find(f=>f[2]>n);const f=cur||nxt;if(!f){el.remove();return;}
+ el.classList.toggle('running',!!cur);
+ el.innerHTML=`${CLOCK}<div class="info"><div class="eyebrow">${cur?'Ferien laufen · enden in':'Nächste Ferien · noch'}</div><b style="font-size:1.15rem">${f[0]}</b><div style="color:var(--muted)">${fmtS(f[2])} – ${fmtS(f[3])} · ${f[1]}</div></div>`;
+ el.dataset.t=+(cur?add(f[3],1):f[2]);})();
+tickAll();
 const B0=D(2026,8,1),B1=D(2027,8,31),span=days(B0,B1);const pct=d=>Math.max(0,Math.min(100,days(B0,d)/span*100));
 let bh='';for(let m=0;m<13;m++){const d=new Date(2026,7+m,1);bh+=`<div class="m" style="left:${pct(d)}%"><span>${MSHORT[d.getMonth()]}</span></div>`;}
 F.forEach(f=>{if(f[3]<B0)return;const l=pct(f[2]),r=pct(add(f[3],1));bh+=`<div class="h ${f[4]?'short':''}" style="left:${l}%;width:${Math.max(r-l,0.6)}%" title="${f[0]}: ${fmtS(f[2])}–${fmtS(f[3])}">${r-l>5?f[0].replace('ferien','').replace('brücke',''):''}</div>`;});
