@@ -6,6 +6,14 @@
 <meta name="description" content="Stans, Hauptort des Kantons Nidwalden: Geschichte, Sehenswürdigkeiten, Feiertage, Schulferien 2026/27, Anlässe und Anreise.">
 <style>html,body{margin:0}body{font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Stans · Nidwalden</title>
+<script>
+// theme + language are decided before the first paint
+(function(){const r=document.documentElement;let th=null,lg=null;
+ try{th=localStorage.getItem('stans-theme');lg=localStorage.getItem('stans-lang');}catch(e){}
+ if(th==='dark'||th==='light')r.dataset.theme=th;
+ if(!['de','en','ru'].includes(lg)){const n=(navigator.language||'de').slice(0,2).toLowerCase();lg=n==='ru'?'ru':n==='en'?'en':'de';}
+ window.LANG=lg;r.lang=lg==='de'?'de-CH':lg;r.setAttribute('translate','no');})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -37,7 +45,8 @@ a{color:var(--lake)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--lake);outline-offset:2px;border-radius:4px}
 .wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0}
-h2{font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:700;letter-spacing:-.01em;hyphens:auto;overflow-wrap:break-word}
+@media (max-width:440px){h2{font-size:1.4rem}}
 h3{font-size:1.05rem;font-weight:700}
 p{margin:0}
 .eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red-ink);font-weight:600}
@@ -48,7 +57,7 @@ p{margin:0}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:20px;min-height:58px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;text-decoration:none;color:var(--ink);flex:none}
-.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .links::-webkit-scrollbar{display:none}
 .links a{flex:none;text-decoration:none;color:var(--muted);font-weight:500;font-size:.92rem;padding:6px 10px;border-radius:999px}
 .links a:hover{color:var(--ink);background:var(--snow)}
@@ -75,11 +84,13 @@ p{margin:0}
 
 section{padding-block:72px}
 section+section{border-top:1px solid var(--line)}
-.head{display:grid;gap:12px;margin-bottom:32px}
+.head{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:32px}
 
 /* about */
 .about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
 .about>*{min-width:0}
+@media (max-width:760px){.about{grid-template-columns:1fr;gap:24px}}
+.facts dd{overflow-wrap:anywhere}
 .prose{display:grid;gap:14px;max-width:65ch}
 .facts{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .facts dl{margin:0;display:grid;grid-template-columns:auto 1fr}
@@ -167,7 +178,7 @@ tr.is-next td{background:var(--gold-soft)}
 .bar .h{position:absolute;top:12px;height:38px;border-radius:6px;background:var(--pine);color:#fff;font-size:.72rem;font-weight:600;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
 .bar .h.short{background:var(--gold)}
 .bar .today{position:absolute;top:4px;bottom:4px;width:2px;background:var(--red)}
-.bar .today::after{content:"heute";position:absolute;top:-2px;left:5px;font-family:var(--f-mono);font-size:.66rem;color:var(--red-ink);font-weight:600}
+.bar .today::after{content:attr(data-l);position:absolute;top:-2px;left:5px;font-family:var(--f-mono);font-size:.66rem;color:var(--red-ink);font-weight:600}
 .ferien{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:900px){.ferien{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.ferien{grid-template-columns:1fr}}
@@ -313,6 +324,162 @@ tr.is-next td.left{color:var(--red-ink);font-weight:600}
 .fe.now .live{color:var(--gold)}
 @media (max-width:520px){.clock{gap:4px}.clock .u2{min-width:48px}.clock .u2 b{font-size:1.5rem}.clock .sep{display:none}}
 .next .cd{animation:none}
+
+/* ---- nav tools: search, favourites, language, theme, burger ---- */
+.tools{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.tool{position:relative;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.tool:hover{border-color:var(--ink);transform:translateY(-1px)}
+.badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font:700 .68rem/18px var(--f-body);text-align:center}
+.badge.pop{animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+.lang button{border:0;background:transparent;color:var(--muted);font:700 .74rem var(--f-mono);padding:6px 8px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+#btn-theme .i-sun{display:none}
+:root[data-theme="dark"] #btn-theme .i-sun{display:block}:root[data-theme="dark"] #btn-theme .i-moon{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #btn-theme .i-sun{display:block}:root:not([data-theme="light"]) #btn-theme .i-moon{display:none}}
+.burger{display:none;gap:4px;align-content:center}
+.burger span{display:block;width:16px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+body,.nav,.facts,.sight,.fe,.tr,.u,.next,.table-wrap,.tool,.lang,.e-card,.wx-now,.sh-card,.wx-day{transition:background-color .35s ease,border-color .35s ease,color .35s ease}
+.links a{font-size:.88rem;padding:6px 9px}
+.nav .wrap{max-width:1440px}
+.s-row input::-webkit-search-cancel-button{display:none}
+.drawer h2{font-size:1.4rem}
+@media (max-width:1180px){
+ .nav .wrap{gap:10px}
+ .burger{display:inline-grid}
+ .links{position:absolute;left:0;right:0;top:100%;display:grid;gap:2px;padding:10px 16px 16px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 20px 30px -24px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s}
+ .links.open{opacity:1;transform:none;pointer-events:auto}
+ .links a{font-size:1rem;padding:11px 12px;border-radius:10px}
+}
+@media (max-width:420px){.tool{width:34px;height:34px}.lang button{padding:5px 6px;font-size:.68rem}.brand{font-size:.95rem}.tools{gap:4px}}
+
+/* ---- live weather ---- */
+.live-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+@media (max-width:800px){.live-grid{grid-template-columns:1fr}}
+.wx-now,.sh-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:190px;position:relative;overflow:hidden}
+.wx-now{background:linear-gradient(135deg,var(--lake),#2a7bb0);color:#fff;border-color:transparent;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center}
+:root[data-theme="dark"] .wx-now{background:linear-gradient(135deg,#123a55,#1c5578)}
+.wx-now .ico{font-size:4.4rem;line-height:1;grid-row:span 2;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));animation:floaty 4s ease-in-out infinite alternate}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.wx-now .t{font-family:var(--f-display);font-size:clamp(3rem,7vw,4.4rem);font-weight:900;line-height:1;letter-spacing:-.03em}
+.wx-now .d{font-weight:600;font-size:1.05rem}
+.wx-now .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wx-now .meta span{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 11px;font-size:.85rem;font-variant-numeric:tabular-nums}
+.wx-now .upd{grid-column:1/-1;font-family:var(--f-mono);font-size:.72rem;opacity:.75;margin-top:4px}
+.sh-card{display:grid;gap:10px;align-content:start}
+.sh-card .st{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--muted);flex:none}
+.dot.ok{background:#2fa55a;box-shadow:0 0 0 0 rgba(47,165,90,.6);animation:pulse 2s infinite}
+.dot.warn{background:#e2a21b}.dot.off{background:var(--red)}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,165,90,0)}100%{box-shadow:0 0 0 0 rgba(47,165,90,0)}}
+.sh-card .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:.92rem}
+.sh-card .row span{color:var(--muted)}
+.sh-card .row b{font-variant-numeric:tabular-nums;text-align:right}
+.sh-card a.btn{justify-self:start}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:.9rem;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--red);color:#fff}
+.wx-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:16px}
+@media (max-width:800px){.wx-days{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:110px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.wx-day{scroll-snap-align:start}}
+.wx-day{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 10px;display:grid;justify-items:center;gap:4px;text-align:center;opacity:0;animation:rowIn .5s cubic-bezier(.2,.8,.2,1) forwards}
+.wx-day.today{border-color:var(--lake);box-shadow:0 0 0 2px var(--lake) inset}
+.wx-day small{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.wx-day .i{font-size:1.9rem;line-height:1.2}
+.wx-day b{font-variant-numeric:tabular-nums}
+.wx-day b span{color:var(--muted);font-weight:500}
+.wx-day .rain{font-size:.75rem;color:var(--lake);font-variant-numeric:tabular-nums}
+.skel{height:100%;min-height:140px;border-radius:12px;background:linear-gradient(90deg,rgba(127,127,127,.08),rgba(127,127,127,.18),rgba(127,127,127,.08));background-size:200% 100%;animation:shimmer 1.3s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.wx-err{grid-column:1/-1;font-size:.95rem}
+
+/* ---- event calendar ---- */
+.cal-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.cal-filter button{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 .88rem var(--f-body);padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.cal-filter button:hover{border-color:var(--ink)}
+.cal-filter button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cal{grid-template-columns:1fr}}
+.e-card{position:relative;display:grid;grid-template-columns:64px 1fr;gap:14px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;color:var(--ink);font:inherit;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,opacity .3s ease}
+.e-card:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 16px 34px -20px rgba(200,16,46,.5)}
+.e-card.hide{display:none}
+.e-card.show{animation:rowIn .45s cubic-bezier(.2,.8,.2,1) both}
+.cal-date{display:grid;align-content:center;justify-items:center;border-radius:12px;background:var(--snow);border:1px solid var(--line);padding:8px 4px;text-align:center;line-height:1.05}
+.cal-date b{font-family:var(--f-display);font-size:1.45rem;font-weight:900;color:var(--red-ink)}
+.cal-date small{font-family:var(--f-mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.e-card h3{padding-right:30px}
+.e-card p{color:var(--muted);font-size:.9rem;margin-top:4px}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.cat{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--lake-soft);color:var(--lake)}
+.cat.fasnacht{background:var(--gold-soft);color:var(--gold)}
+.cat.musik{background:var(--lake-soft);color:var(--lake)}
+.cat.markt{background:var(--pine-soft);color:var(--pine)}
+.cat.fest{background:rgba(200,16,46,.1);color:var(--red-ink)}
+.soon{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+
+/* ---- favourite stars ---- */
+.star-btn{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;z-index:2;transition:transform .2s,color .2s}
+.star-btn:hover{transform:scale(1.15);color:var(--gold)}
+.star-btn svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:fill .2s}
+.star-btn[aria-pressed="true"]{color:#f2b100}
+.star-btn[aria-pressed="true"] svg path{fill:currentColor}
+.star-btn.burst{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
+.sight{position:relative}
+.sight.big .star-btn{color:rgba(255,255,255,.8)}
+.sight.big .star-btn[aria-pressed="true"]{color:#ffd23f}
+.sight h3,.sight .tag{padding-right:34px}
+
+/* ---- dialogs ---- */
+.modal{border:0;padding:0;background:transparent;max-width:min(640px,calc(100vw - 24px));width:100%;color:var(--ink)}
+.modal::backdrop{background:rgba(10,16,24,.55);backdrop-filter:blur(4px)}
+.modal[open]{animation:modalIn .35s cubic-bezier(.2,.9,.3,1.1)}
+.modal[open]::backdrop{animation:fadeIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}}
+.modal-in{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;max-height:calc(100dvh - 48px);overflow:auto;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.x{border:0;background:var(--snow);color:var(--ink);width:36px;height:36px;border-radius:999px;cursor:pointer;font-size:1rem;flex:none}
+.x:hover{background:var(--red);color:#fff}
+.m-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.ev-hero{margin:-24px -24px 18px;padding:22px 24px;border-radius:18px 18px 0 0;background:var(--red);color:#fff;display:grid;gap:6px}
+.ev-hero .eyebrow{color:rgba(255,255,255,.85)}
+.ev-hero h2{color:#fff}
+.ev-hero .x{background:rgba(255,255,255,.18);color:#fff}
+.ev-facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-bottom:14px;font-size:.95rem}
+.ev-facts dt{color:var(--muted)}.ev-facts dd{margin:0;font-weight:600}
+.ev-body p{margin-bottom:10px}
+.ev-body ul{padding-left:18px;display:grid;gap:6px;margin:6px 0 14px}
+.ev-body li::marker{color:var(--red)}
+.ev-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+.btn.ghost[aria-pressed="true"]{background:var(--gold-soft);color:var(--gold);border-color:var(--gold)}
+.search{align-self:start;margin-top:8vh}
+.s-row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--muted)}
+.s-row input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 1.15rem var(--f-body);outline:none;padding:6px 0}
+.s-res{display:grid;gap:4px;margin-top:12px}
+.s-hit{display:grid;gap:2px;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;padding:10px 12px;border-radius:10px;cursor:pointer}
+.s-hit:hover,.s-hit.sel{background:var(--snow)}
+.s-hit small{font-family:var(--f-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--red-ink)}
+.s-hit span{color:var(--muted);font-size:.9rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.s-hit mark{background:var(--gold-soft);color:var(--ink);border-radius:3px;padding:0 2px}
+.s-empty{color:var(--muted);padding:14px 4px}
+.flash{animation:flash 2s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--gold);background-color:var(--gold-soft)}100%{box-shadow:0 0 0 0 transparent}}
+.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;max-width:min(420px,100vw)}
+.drawer .modal-in{height:100%;max-height:none;border-radius:18px 0 0 18px}
+.drawer[open]{animation:drawerIn .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes drawerIn{from{transform:translateX(40px);opacity:0}}
+.fav-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.fav-item button.go{flex:1;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer;display:grid;gap:2px}
+.fav-item small{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);text-transform:uppercase}
+.fav-empty{color:var(--muted);display:grid;gap:10px;justify-items:center;text-align:center;padding:30px 10px}
+.fav-empty .big{font-size:2.6rem}
+@media (max-width:560px){.modal-in{padding:18px}.ev-hero{margin:-18px -18px 16px;padding:18px}.search{margin-top:2vh}}
+.lang-fade main,.lang-fade .hero .wrap,.lang-fade .stats,.lang-fade .links{transition:opacity .2s ease}
+.lang-out main,.lang-out .hero .wrap,.lang-out .stats,.lang-out .links{opacity:0}
 @media (prefers-reduced-motion: reduce){.anim .rv,.anim .tl::before,.anim .ev::before{opacity:1!important;transform:none!important}.cl,.bd,.sun,.plane,.heli{display:none}}
 </style>
 
@@ -325,6 +492,7 @@ tr.is-next td.left{color:var(--red-ink);font-weight:600}
       Stans
     </a>
     <div class="links">
+      <a href="#live">Wetter</a>
       <a href="#about">Über Stans</a>
       <a href="#history">Geschichte</a>
       <a href="#sights">Sehenswürdigkeiten</a>
@@ -333,6 +501,15 @@ tr.is-next td.left{color:var(--red-ink);font-weight:600}
       <a href="#events">Anlässe</a>
       <a href="#travel">Anreise</a>
       <a href="#useful">Links</a>
+    </div>
+    <div class="tools">
+      <button type="button" class="tool" id="btn-search" aria-label="Suche" title="Suche (/)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <button type="button" class="tool" id="btn-fav" aria-label="Favoriten" title="Favoriten"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17 6.6 19.9l1.1-6.1L3.2 9.6l6.1-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="badge" id="fav-count" hidden>0</span></button>
+      <div class="lang" role="group" aria-label="Sprache">
+        <button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button>
+      </div>
+      <button type="button" class="tool" id="btn-theme" aria-label="Hell / Dunkel" title="Hell / Dunkel"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></g></svg></button>
+      <button type="button" class="tool burger" id="btn-menu" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
@@ -406,6 +583,16 @@ tr.is-next td.left{color:var(--red-ink);font-weight:600}
 </div>
 
 <main>
+<section id="live"><div class="wrap">
+  <div class="head"><span class="eyebrow">Live</span><h2>Wetter und Stanserhorn heute</h2><p class="lead">Aktuelle Werte aus dem Wettermodell für Stans und den Gipfel des Stanserhorns. Die Anzeige aktualisiert sich alle 10 Minuten.</p></div>
+  <div class="live-grid">
+    <div class="wx-now" id="wx-now" data-dyn><div class="skel"></div></div>
+    <div class="sh-card" id="sh-card" data-dyn><div class="skel"></div></div>
+  </div>
+  <div class="wx-days" id="wx-days" data-dyn></div>
+  <p class="note">Wetterdaten: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Der Bahnstatus ist eine Schätzung aus Saison, Uhrzeit und Wind am Gipfel. Den verbindlichen Betriebsstatus finden Sie auf <a href="https://www.stanserhorn.ch" target="_blank" rel="noopener">stanserhorn.ch</a>.</p>
+</div></section>
+
 <section id="about"><div class="wrap">
   <div class="head"><span class="eyebrow">Über Stans</span><h2>Kleiner Hauptort am Fuss der Berge</h2></div>
   <div class="about">
@@ -526,8 +713,9 @@ tr.is-next td.left{color:var(--red-ink);font-weight:600}
 </div></section>
 
 <section id="events"><div class="wrap">
-  <div class="head"><span class="eyebrow">Jahreskalender</span><h2>Anlässe im Jahreslauf</h2><p class="lead">Feste und Festivals, die jedes Jahr in Stans stattfinden. Die genauen Daten veröffentlicht die Gemeinde auf stans.ch.</p></div>
-  <div class="events" id="events"></div>
+  <div class="head"><span class="eyebrow">Veranstaltungskalender</span><h2>Anlässe im Jahreslauf</h2><p class="lead">Fasnacht, Musik, Märkte und Dorffeste. Klicken Sie auf einen Anlass, um alle Details zu sehen. Feste Daten werden automatisch berechnet, die übrigen Termine veröffentlichen die Veranstalter jeweils neu.</p></div>
+  <div class="cal-filter" id="cal-filter" role="group" aria-label="Kategorie" data-dyn></div>
+  <div class="cal" id="cal" data-dyn></div>
 </div></section>
 
 <section id="travel"><div class="wrap">
@@ -566,21 +754,268 @@ tr.is-next td.left{color:var(--red-ink);font-weight:600}
 </div></section>
 </main>
 
+<dialog class="modal" id="ev-modal" data-dyn><div class="modal-in" id="ev-body"></div></dialog>
+<dialog class="modal search" id="search-modal">
+  <div class="modal-in">
+    <div class="s-row"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" id="s-in" autocomplete="off"><button type="button" class="x" data-close aria-label="Schliessen">✕</button></div>
+    <div class="s-res" id="s-res" data-dyn></div>
+  </div>
+</dialog>
+<dialog class="modal drawer" id="fav-modal">
+  <div class="modal-in">
+    <div class="m-head"><h2>Favoriten</h2><button type="button" class="x" data-close aria-label="Schliessen">✕</button></div>
+    <div id="fav-list" data-dyn></div>
+  </div>
+</dialog>
+
 <footer><div class="wrap">
   <b style="font-family:var(--f-display)">Stans · NW</b>
   <p>Informationsseite über Stans. Einwohnerzahl per 31.12.2024. Feiertage und Schulferien bitte auf den offiziellen Seiten von Gemeinde und Kanton prüfen.</p>
 </div></footer>
 
 <script>
+// translations: German source text -> [English, Russian]
+window.I18N={
+"Navigation":["Navigation","Навигация"],
+"Links":["Links","Ссылки"],
+"Stans":["Stans","Штанс"],
+"Wetter":["Weather","Погода"],
+"Über Stans":["About Stans","О Штансе"],
+"Geschichte":["History","История"],
+"Sehenswürdigkeiten":["Sights","Достопримечательности"],
+"Feiertage":["Holidays","Праздники"],
+"Schulferien":["School holidays","Каникулы"],
+"Anlässe":["Events","События"],
+"Anreise":["Getting here","Как добраться"],
+"Suche":["Search","Поиск"],
+"Suche (/)":["Search (/)","Поиск (/)"],
+"Favoriten":["Favourites","Избранное"],
+"Sprache":["Language","Язык"],
+"Hell / Dunkel":["Light / dark","Светлая / тёмная тема"],
+"Menü":["Menu","Меню"],
+"Hauptort · Kanton Nidwalden · Schweiz":["Capital · Canton of Nidwalden · Switzerland","Столица · кантон Нидвальден · Швейцария"],
+"Der Hauptort des Kantons Nidwalden: barocke Pfarrkirche am Dorfplatz, Winkelried-Denkmal und das Stanserhorn mit der offenen CabriO-Bahn. 15 Minuten mit dem Zug ab Luzern.":["The capital of the canton of Nidwalden: a baroque parish church on the village square, the Winkelried monument and the Stanserhorn with its open-top CabriO cable car. 15 minutes by train from Lucerne.","Столица кантона Нидвальден: барочная приходская церковь на площади, памятник Винкельриду и гора Штансерхорн с открытой канатной дорогой CabriO. 15 минут на поезде от Люцерна."],
+"Einwohner (31.12.2024)":["Inhabitants (31.12.2024)","Жителей (31.12.2024)"],
+"Gemeindefläche":["Municipal area","Площадь коммуны"],
+"über Meer":["above sea level","над уровнем моря"],
+"Gipfel Stanserhorn":["Stanserhorn summit","Вершина Штансерхорна"],
+"Postleitzahl":["Postcode","Почтовый индекс"],
+"Kanton Nidwalden":["Canton of Nidwalden","Кантон Нидвальден"],
+"Wetter und Stanserhorn heute":["Weather and Stanserhorn today","Погода и Штансерхорн сегодня"],
+"Aktuelle Werte aus dem Wettermodell für Stans und den Gipfel des Stanserhorns. Die Anzeige aktualisiert sich alle 10 Minuten.":["Current values from the weather model for Stans and the Stanserhorn summit. The display updates every 10 minutes.","Актуальные данные погодной модели для Штанса и вершины Штансерхорна. Обновляются каждые 10 минут."],
+"Wetterdaten:":["Weather data:","Данные о погоде:"],
+". Der Bahnstatus ist eine Schätzung aus Saison, Uhrzeit und Wind am Gipfel. Den verbindlichen Betriebsstatus finden Sie auf":[". The cable car status is an estimate based on season, time of day and wind at the summit. The official operating status is on",". Статус канатной дороги — это оценка по сезону, времени суток и ветру на вершине. Официальный статус работы смотрите на"],
+"Kleiner Hauptort am Fuss der Berge":["A small capital at the foot of the mountains","Маленькая столица у подножия гор"],
+"Stans liegt im Tal zwischen Stanserhorn und Bürgenstock, wenige Kilometer vom Vierwaldstättersee entfernt. Als Hauptort des Kantons Nidwalden ist Stans Sitz von Regierungsrat und Landrat.":["Stans lies in the valley between the Stanserhorn and the Bürgenstock, a few kilometres from Lake Lucerne. As the capital of the canton of Nidwalden, Stans is the seat of the cantonal government and parliament.","Штанс лежит в долине между Штансерхорном и Бюргенштоком, в нескольких километрах от Фирвальдштетского озера. Как столица кантона Нидвальден, Штанс является резиденцией правительства и парламента кантона."],
+"Der historische Ortskern gruppiert sich um den Dorfplatz. Dort stehen die barocke Pfarrkirche St. Peter und Paul mit ihrem romanischen Glockenturm und das Marmordenkmal für Arnold von Winkelried, den Helden der Schlacht bei Sempach. Rund um den Platz liegen das Rathaus, alte Herrenhäuser und Gassen mit Cafés.":["The historic centre is grouped around the village square. Here stand the baroque parish church of St Peter and Paul with its Romanesque bell tower and the marble monument to Arnold von Winkelried, the hero of the Battle of Sempach. Around the square are the town hall, old mansions and lanes with cafés.","Исторический центр сгруппирован вокруг деревенской площади. Здесь стоят барочная приходская церковь Святых Петра и Павла с романской колокольней и мраморный памятник Арнольду фон Винкельриду, герою битвы при Земпахе. Вокруг площади — ратуша, старинные особняки и улочки с кафе."],
+"Amtssprache ist Deutsch, im Alltag spricht man Nidwaldner Mundart. Die Bevölkerung ist mehrheitlich katholisch, deshalb kennt der Kanton mehr kirchliche Feiertage als reformierte Kantone. In Stans hat der Flugzeughersteller Pilatus seinen Hauptsitz, einer der grössten Arbeitgeber der Region.":["The official language is German; in everyday life people speak the Nidwalden dialect. The population is mostly Catholic, so the canton has more church holidays than Protestant cantons. The aircraft manufacturer Pilatus, one of the region's largest employers, has its headquarters in Stans.","Официальный язык — немецкий, в быту говорят на нидвальденском диалекте. Население в основном католическое, поэтому церковных праздников в кантоне больше, чем в протестантских. В Штансе находится штаб-квартира авиастроителя Pilatus, одного из крупнейших работодателей региона."],
+"Luzern, Engelberg und der Titlis, der See bei Stansstad und Buochs sowie die Berge sind schnell erreichbar. Stans eignet sich deshalb gut als Ausgangspunkt für Ausflüge in der Zentralschweiz.":["Lucerne, Engelberg and the Titlis, the lake at Stansstad and Buochs, and the mountains are all close by. That makes Stans a good base for excursions in Central Switzerland.","Люцерн, Энгельберг и Титлис, озеро у Штансштада и Бухса, а также горы совсем рядом. Поэтому Штанс — удобная отправная точка для поездок по Центральной Швейцарии."],
+"Kanton Nidwalden: Wappen mit Doppelschlüssel":["Canton of Nidwalden: coat of arms with double key","Кантон Нидвальден: герб с двойным ключом"],
+"Status":["Status","Статус"],
+"Kantonshauptort":["Cantonal capital","Столица кантона"],
+"Kanton":["Canton","Кантон"],
+"Nidwalden (NW)":["Nidwalden (NW)","Нидвальден (NW)"],
+"Deutsch":["German","Немецкий"],
+"Höhe":["Altitude","Высота"],
+"435–1819 m (Dorf 452 m)":["435–1819 m (village 452 m)","435–1819 м (деревня 452 м)"],
+"Dichte":["Density","Плотность"],
+"≈ 768 Einw./km²":["≈ 768 inh./km²","≈ 768 чел./км²"],
+"Nachbargemeinden":["Neighbouring municipalities","Соседние коммуны"],
+"See":["Lake","Озеро"],
+"Vierwaldstättersee, ca. 4 km":["Lake Lucerne, approx. 4 km","Фирвальдштетское озеро, ок. 4 км"],
+"Währung":["Currency","Валюта"],
+"Schweizer Franken (CHF)":["Swiss franc (CHF)","Швейцарский франк (CHF)"],
+"Daten, die Stans geprägt haben":["Dates that shaped Stans","Даты, которые определили историю Штанса"],
+"Fahren Sie mit der Maus über ein Ereignis (oder tippen Sie darauf), um mehr zu erfahren.":["Hover over an event (or tap it) to learn more.","Наведите курсор на событие (или нажмите на него), чтобы узнать больше."],
+"12. Jh.":["12th c.","XII в."],
+"Romanischer Glockenturm":["Romanesque bell tower","Романская колокольня"],
+"Der älteste Teil der Pfarrkirche. Er blieb beim barocken Neubau der Kirche erhalten.":["The oldest part of the parish church. It was preserved when the church was rebuilt in baroque style.","Самая старая часть приходской церкви. Она сохранилась при барочной перестройке храма."],
+"Der Turm stammt noch von der mittelalterlichen Vorgängerkirche. Typisch romanisch sind die gekuppelten Schallfenster mit kleinen Säulen, hinter denen die Glocken hängen.":["The tower dates from the medieval predecessor church. Typically Romanesque are the paired belfry windows with small columns, behind which the bells hang.","Башня осталась от средневековой церкви-предшественницы. Типично романские черты — парные звонные окна с колонками, за которыми висят колокола."],
+"Als man im 17. Jahrhundert die alte Kirche abbrach, liess man den Turm stehen und baute die neue Barockkirche direkt an ihn an. Deshalb passen Turm und Kirche stilistisch nicht ganz zusammen.":["When the old church was demolished in the 17th century, the tower was left standing and the new baroque church was built right against it. That is why tower and church don't quite match in style.","Когда в XVII веке старую церковь снесли, башню оставили и пристроили к ней новую барочную церковь. Поэтому башня и церковь не совсем совпадают по стилю."],
+"Der Turm ist damit rund 500 Jahre älter als das Kirchenschiff daneben und das älteste Bauwerk am Dorfplatz.":["This makes the tower about 500 years older than the nave beside it and the oldest structure on the village square.","Таким образом, башня примерно на 500 лет старше соседнего нефа и является самым старым сооружением на площади."],
+"Schon gewusst?":["Did you know?","А вы знали?"],
+"Die Pfarrei Stans war im Mittelalter die Mutterpfarrei für einen grossen Teil Nidwaldens.":["In the Middle Ages the parish of Stans was the mother parish for a large part of Nidwalden.","В Средние века приход Штанса был материнским для большей части Нидвальдена."],
+"Arnold von Winkelried":["Arnold von Winkelried","Арнольд фон Винкельрид"],
+"Der Überlieferung nach warf sich der Stanser in der Schlacht bei Sempach in die habsburgischen Spiesse und öffnete seinen Mitstreitern eine Gasse. Seither gilt er in der ganzen Schweiz als Sinnbild der Aufopferung.":["According to tradition, this man from Stans threw himself onto the Habsburg pikes at the Battle of Sempach and opened a path for his comrades. Ever since, he has been a symbol of self-sacrifice throughout Switzerland.","По преданию, этот житель Штанса в битве при Земпахе бросился на габсбургские копья и открыл проход своим товарищам. С тех пор по всей Швейцарии он символ самопожертвования."],
+"Die Schlacht bei Sempach fand am 9. Juli 1386 statt. Die Eidgenossen besiegten das Ritterheer von Herzog Leopold III. von Österreich, der selbst in der Schlacht fiel.":["The Battle of Sempach took place on 9 July 1386. The Confederates defeated the knightly army of Duke Leopold III of Austria, who himself fell in the battle.","Битва при Земпахе произошла 9 июля 1386 года. Конфедераты разбили рыцарское войско герцога Леопольда III Австрийского, который сам погиб в бою."],
+"Der Legende nach rief Winkelried «Sorget für mein Weib und meine Kinder!», packte so viele feindliche Spiesse wie möglich und riss sie mit seinem Körper zu Boden.":["Legend has it that Winkelried cried «Take care of my wife and children!», grabbed as many enemy pikes as he could and pulled them to the ground with his body.","По легенде, Винкельрид воскликнул «Позаботьтесь о моей жене и детях!», схватил столько вражеских копий, сколько смог, и прижал их к земле своим телом."],
+"Die Geschichte taucht erst in Chroniken aus dem 15. und 16. Jahrhundert auf. Ob es Winkelried wirklich gab, ist unter Historikern bis heute umstritten.":["The story only appears in chronicles from the 15th and 16th centuries. Whether Winkelried really existed is still debated by historians.","История появляется лишь в хрониках XV–XVI веков. Существовал ли Винкельрид на самом деле, историки спорят до сих пор."],
+"Das Winkelriedhaus in Stans, ein Herrenhaus aus dem 16. Jahrhundert, trägt seinen Namen und ist heute Teil des Nidwaldner Museums.":["The Winkelriedhaus in Stans, a 16th-century mansion, bears his name and is now part of the Nidwalden Museum.","Дом Винкельрида в Штансе, особняк XVI века, носит его имя и сегодня входит в Нидвальденский музей."],
+"Die Schlacht wird jedes Jahr mit einer Schlachtjahrzeit bei Sempach gefeiert.":["The battle is commemorated every year with a memorial ceremony at Sempach.","Каждый год у Земпаха проходит памятная церемония в честь битвы."],
+"Stanser Verkommnis":["Covenant of Stans","Штансское соглашение"],
+"An der Tagsatzung in Stans drohte die Eidgenossenschaft zu zerbrechen. Der Rat des Einsiedlers Niklaus von Flüe ermöglichte das Stanser Verkommnis, und Freiburg und Solothurn wurden in den Bund aufgenommen.":["At the Diet in Stans the Confederation threatened to break apart. The advice of the hermit Niklaus von Flüe made the Covenant of Stans possible, and Fribourg and Solothurn were admitted to the alliance.","На сейме в Штансе Конфедерация оказалась на грани распада. Совет отшельника Николая из Флюэ сделал возможным Штансское соглашение, и Фрибур и Золотурн были приняты в союз."],
+"Nach den Burgunderkriegen stritten die Städte Zürich, Bern und Luzern mit den Länderorten Uri, Schwyz und Unterwalden um die Kriegsbeute und um die Macht im Bund.":["After the Burgundian Wars, the cities of Zurich, Bern and Lucerne quarrelled with the rural cantons of Uri, Schwyz and Unterwalden over the spoils of war and power in the alliance.","После Бургундских войн города Цюрих, Берн и Люцерн спорили с сельскими кантонами Ури, Швиц и Унтервальден о военной добыче и о власти в союзе."],
+"Die Städte wollten Freiburg und Solothurn aufnehmen, die Länder fürchteten eine Übermacht der Städte. Ein Bürgerkrieg schien möglich.":["The cities wanted to admit Fribourg and Solothurn; the rural cantons feared the cities would become too powerful. Civil war seemed possible.","Города хотели принять Фрибур и Золотурн, сельские кантоны боялись перевеса городов. Гражданская война казалась возможной."],
+"Im Dezember 1481 brachte der Stanser Pfarrer Heini Amgrund den Rat von Niklaus von Flüe (Bruder Klaus) aus dem Ranft nach Stans. Danach einigten sich die Orte am 22. Dezember.":["In December 1481 the Stans priest Heini Amgrund brought the advice of Niklaus von Flüe (Brother Klaus) from the Ranft to Stans. The cantons then reached agreement on 22 December.","В декабре 1481 года священник Штанса Хайни Амгрунд принёс из Ранфта совет Николая из Флюэ (брата Клауса). После этого 22 декабря кантоны договорились."],
+"Das Stanser Verkommnis regelte den Landfrieden zwischen den Orten. Freiburg und Solothurn wurden als 9. und 10. Ort in die Eidgenossenschaft aufgenommen.":["The Covenant of Stans secured peace between the cantons. Fribourg and Solothurn joined the Confederation as its 9th and 10th members.","Штансское соглашение закрепило мир между кантонами. Фрибур и Золотурн вошли в Конфедерацию девятым и десятым кантонами."],
+"Bruder Klaus wurde 1947 heiliggesprochen und gilt als Schutzpatron der Schweiz.":["Brother Klaus was canonised in 1947 and is regarded as the patron saint of Switzerland.","Брат Клаус был канонизирован в 1947 году и считается покровителем Швейцарии."],
+"Barocke Pfarrkirche":["Baroque parish church","Барочная приходская церковь"],
+"1641–1647 entstand die heutige Kirche St. Peter und Paul, einer der bedeutendsten frühbarocken Kirchenbauten der Schweiz.":["The present church of St Peter and Paul was built in 1641–1647, one of the most important early baroque churches in Switzerland.","В 1641–1647 годах была построена нынешняя церковь Святых Петра и Павла — один из важнейших храмов раннего барокко в Швейцарии."],
+"Die Kirche ist den Aposteln Petrus und Paulus geweiht. Sie wurde in nur sechs Jahren gebaut und 1647 fertiggestellt.":["The church is dedicated to the apostles Peter and Paul. It was built in just six years and completed in 1647.","Церковь посвящена апостолам Петру и Павлу. Её построили всего за шесть лет и завершили в 1647 году."],
+"Innen ist sie hell und weiss gehalten, mit reichem Stuck, mehreren Altären und einer prächtigen Kanzel. Die Ausstattung kam in den Jahrzehnten nach dem Bau dazu.":["Inside it is bright and white, with rich stucco, several altars and a magnificent pulpit. The furnishings were added in the decades after construction.","Внутри она светлая и белая, с богатой лепниной, несколькими алтарями и роскошной кафедрой. Убранство добавлялось в течение десятилетий после постройки."],
+"Sie gehört zu den frühesten grossen Barockkirchen der Schweiz und diente vielen späteren Kirchen der Region als Vorbild.":["It is one of the earliest large baroque churches in Switzerland and served as a model for many later churches in the region.","Это одна из самых ранних больших барочных церквей Швейцарии, ставшая образцом для многих более поздних храмов региона."],
+"Zusammen mit dem romanischen Turm und dem Winkelried-Denkmal prägt sie bis heute den Dorfplatz.":["Together with the Romanesque tower and the Winkelried monument, it still defines the village square.","Вместе с романской башней и памятником Винкельриду она по сей день определяет облик площади."],
+"Die Kirche ist ein Kulturgut von nationaler Bedeutung.":["The church is a cultural heritage site of national importance.","Церковь — объект культурного наследия национального значения."],
+"Franzosenüberfall und Pestalozzi":["French invasion and Pestalozzi","Французское вторжение и Песталоцци"],
+"Nidwalden verweigerte den Eid auf die Helvetische Republik, im September verwüsteten französische Truppen das Tal. Danach gründete der Pädagoge Johann Heinrich Pestalozzi in Stans ein Waisenhaus.":["Nidwalden refused to swear allegiance to the Helvetic Republic, and in September French troops devastated the valley. Afterwards the educator Johann Heinrich Pestalozzi founded an orphanage in Stans.","Нидвальден отказался присягать Гельветической республике, и в сентябре французские войска опустошили долину. После этого педагог Иоганн Генрих Песталоцци основал в Штансе приют для сирот."],
+"Nach dem Einmarsch der Franzosen 1798 sollte die ganze Schweiz auf die neue Verfassung der Helvetischen Republik schwören. Das katholische Nidwalden lehnte ab.":["After the French invasion of 1798, all of Switzerland was to swear an oath to the new constitution of the Helvetic Republic. Catholic Nidwalden refused.","После вторжения французов в 1798 году вся Швейцария должна была присягнуть новой конституции Гельветической республики. Католический Нидвальден отказался."],
+"Am 9. September 1798 griffen französische Truppen unter General Schauenburg an. Rund 400 Nidwaldnerinnen und Nidwaldner kamen ums Leben, viele Dörfer und Häuser brannten nieder. Man spricht von den «Schreckenstagen».":["On 9 September 1798 French troops under General Schauenburg attacked. Around 400 people from Nidwalden were killed and many villages and houses burned down. These are remembered as the «days of terror».","9 сентября 1798 года французские войска под командованием генерала Шауэнбурга пошли в атаку. Погибли около 400 жителей Нидвальдена, сгорели многие деревни и дома. Эти события называют «днями ужаса»."],
+"Zurück blieben zahlreiche Waisenkinder. Ende 1798 übernahm Johann Heinrich Pestalozzi in Stans ein Waisenhaus und betreute dort bis zu 80 Kinder fast allein.":["Many orphans were left behind. At the end of 1798 Johann Heinrich Pestalozzi took over an orphanage in Stans and cared for up to 80 children almost single-handedly.","Осталось множество сирот. В конце 1798 года Иоганн Генрих Песталоцци возглавил приют в Штансе и почти в одиночку заботился о 80 детях."],
+"Schon im Juni 1799 musste er wieder gehen, weil das Gebäude als Lazarett gebraucht wurde. Seine Erfahrungen schrieb er im berühmten «Stanser Brief» nieder.":["As early as June 1799 he had to leave, because the building was needed as a military hospital. He recorded his experiences in the famous «Letter from Stans».","Уже в июне 1799 года ему пришлось уйти, потому что здание понадобилось под лазарет. Свой опыт он описал в знаменитом «Штансском письме»."],
+"Der Stanser Brief gilt als einer der wichtigsten Texte der Pädagogik und wird bis heute in der Lehrerausbildung gelesen.":["The Letter from Stans is considered one of the most important texts in education and is still read in teacher training today.","«Штансское письмо» считается одним из важнейших текстов педагогики и до сих пор изучается при подготовке учителей."],
+"Winkelried-Denkmal":["Winkelried monument","Памятник Винкельриду"],
+"Der Bildhauer Ferdinand Schlöth schuf das Denkmal in Rom aus Carrara-Marmor. Es wurde nach Stans gebracht und auf dem Dorfplatz aufgestellt.":["The sculptor Ferdinand Schlöth created the monument in Rome from Carrara marble. It was brought to Stans and set up on the village square.","Скульптор Фердинанд Шлёт создал памятник в Риме из каррарского мрамора. Его перевезли в Штанс и установили на площади."],
+"Ferdinand Schlöth stammte aus Basel und arbeitete viele Jahre als Bildhauer in Rom.":["Ferdinand Schlöth came from Basel and worked as a sculptor in Rome for many years.","Фердинанд Шлёт был родом из Базеля и много лет работал скульптором в Риме."],
+"Das Denkmal wurde mit Spenden aus der ganzen Schweiz finanziert und 1865 mit einem grossen Volksfest eingeweiht.":["The monument was funded by donations from all over Switzerland and unveiled in 1865 with a big public festival.","Памятник был построен на пожертвования со всей Швейцарии и открыт в 1865 году большим народным праздником."],
+"Es zeigt Winkelried im Moment des Opfers: Er umfasst die feindlichen Spiesse, während ein Mitkämpfer über ihn hinweg nach vorne stürmt.":["It shows Winkelried at the moment of sacrifice: he clasps the enemy pikes while a comrade charges forward over him.","Он изображает Винкельрида в момент жертвы: он обхватывает вражеские копья, а товарищ бросается вперёд через него."],
+"Im 19. Jahrhundert suchte die junge Schweiz nach gemeinsamen Helden. Winkelried wurde so zu einer Nationalfigur, ähnlich wie Wilhelm Tell.":["In the 19th century the young Swiss federal state was looking for shared heroes. Winkelried thus became a national figure, much like William Tell.","В XIX веке молодая Швейцария искала общих героев. Так Винкельрид стал национальной фигурой, как и Вильгельм Телль."],
+"Stanserhorn-Bahn":["Stanserhorn railway","Дорога на Штансерхорн"],
+"Die historische Standseilbahn wird eröffnet. 2012 kam die CabriO dazu, die weltweit erste Doppelstock-Luftseilbahn mit offenem Oberdeck.":["The historic funicular opens. In 2012 it was joined by the CabriO, the world's first double-decker cable car with an open upper deck.","Открывается исторический фуникулёр. В 2012 году к нему добавилась CabriO — первая в мире двухэтажная канатная дорога с открытой верхней палубой."],
+"Gebaut wurde die Bahn von den Hotelpionieren Franz Josef Bucher und Josef Durrer, die auch das Bürgenstock-Resort erschlossen. Eröffnet wurde sie im August 1893.":["The railway was built by the hotel pioneers Franz Josef Bucher and Josef Durrer, who also developed the Bürgenstock resort. It opened in August 1893.","Дорогу построили пионеры гостиничного дела Франц Йозеф Бухер и Йозеф Дуррер, создавшие также курорт Бюргеншток. Она открылась в августе 1893 года."],
+"Ursprünglich führte eine Standseilbahn in drei Abschnitten bis fast zum Gipfel. Oben stand ein grosses Hotel.":["Originally a funicular in three sections ran almost to the summit, where a large hotel stood.","Изначально фуникулёр из трёх участков шёл почти до вершины, где стоял большой отель."],
+"1970 setzte ein Blitzschlag das Hotel und die obere Station in Brand. Die oberen Abschnitte wurden durch eine Luftseilbahn ersetzt. Die unterste Standseilbahn mit ihren historischen Wagen fährt bis heute.":["In 1970 a lightning strike set the hotel and the upper station on fire. The upper sections were replaced by a cable car. The lowest funicular with its historic cars still runs today.","В 1970 году молния подожгла отель и верхнюю станцию. Верхние участки заменили канатной дорогой. Нижний фуникулёр с историческими вагонами работает до сих пор."],
+"Seit 2012 fährt die CabriO von der Mittelstation bis zum Gipfel. Auf ihrem offenen Oberdeck stehen bis zu 30 Personen unter freiem Himmel.":["Since 2012 the CabriO has run from the middle station to the summit. Up to 30 people can stand in the open air on its upper deck.","С 2012 года CabriO ходит от средней станции до вершины. На её открытой верхней палубе под открытым небом помещаются до 30 человек."],
+"Vom Gipfel des Stanserhorns sieht man an klaren Tagen zehn Seen und über 100 Kilometer Alpenkette.":["On clear days you can see ten lakes and more than 100 kilometres of the Alps from the Stanserhorn summit.","В ясные дни с вершины Штансерхорна видно десять озёр и более 100 километров Альп."],
+"Sehenswert":["Worth seeing","Стоит увидеть"],
+"Den Ortskern erkunden Sie zu Fuss in einem halben Tag. Für das Stanserhorn planen Sie einen weiteren halben Tag ein.":["You can explore the village centre on foot in half a day. Allow another half day for the Stanserhorn.","Центр можно обойти пешком за полдня. На Штансерхорн заложите ещё полдня."],
+"Berg · 1898 m":["Mountain · 1898 m","Гора · 1898 м"],
+"Stanserhorn und CabriO":["Stanserhorn and CabriO","Штансерхорн и CabriO"],
+"Zuerst mit der Standseilbahn von 1893, dann mit der CabriO, auf deren Oberdeck Sie unter freiem Himmel fahren. Vom Gipfel sehen Sie zehn Seen und rund 100 km Alpenkette. Oben warten das Drehrestaurant Rondorama und der Gipfelrundweg, wo man Murmeltiere beobachten kann.":["First by the 1893 funicular, then by the CabriO, whose upper deck lets you ride in the open air. From the summit you see ten lakes and about 100 km of the Alps. At the top are the Rondorama revolving restaurant and the summit trail, where you can watch marmots.","Сначала на фуникулёре 1893 года, затем на CabriO с открытой верхней палубой. С вершины видно десять озёр и около 100 км Альп. Наверху — вращающийся ресторан Rondorama и круговая тропа, где можно увидеть сурков."],
+"Saison ca. April–November":["Season approx. April–November","Сезон ок. апрель–ноябрь"],
+"Talstation beim Bahnhof":["Valley station by the railway station","Нижняя станция у вокзала"],
+"Sonnenuntergänge im Sommer":["Summer sunsets","Летние закаты"],
+"Dorfplatz":["Village square","Деревенская площадь"],
+"Pfarrkirche St. Peter und Paul":["Parish church of St Peter and Paul","Приходская церковь Святых Петра и Павла"],
+"Frühbarocker Innenraum mit weissem Stuck und romanischer Turm aus dem 12. Jahrhundert. Das Wahrzeichen des Dorfkerns.":["Early baroque interior with white stucco and a 12th-century Romanesque tower. The landmark of the village centre.","Раннебарочный интерьер с белой лепниной и романская башня XII века. Символ центра деревни."],
+"Marmorgruppe von 1865: Der Held von Sempach umfasst die feindlichen Speere.":["Marble group from 1865: the hero of Sempach clasps the enemy spears.","Мраморная группа 1865 года: герой Земпаха обхватывает вражеские копья."],
+"Museum":["Museum","Музей"],
+"Winkelriedhaus":["Winkelriedhaus","Дом Винкельрида"],
+"Herrenhaus aus dem 16. Jahrhundert, heute Teil des Nidwaldner Museums mit historischen Wohnräumen und Ausstellungen zur Kantonsgeschichte.":["16th-century mansion, now part of the Nidwalden Museum, with historic living rooms and exhibitions on the canton's history.","Особняк XVI века, сегодня часть Нидвальденского музея, с историческими интерьерами и выставками по истории кантона."],
+"Turm Höfli":["Höfli tower","Башня Хёфли"],
+"Mittelalterlicher Wohnturm und eines der ältesten Gebäude von Stans, heute ebenfalls Teil des Nidwaldner Museums.":["Medieval residential tower and one of the oldest buildings in Stans, now also part of the Nidwalden Museum.","Средневековая жилая башня и одно из старейших зданий Штанса, сегодня тоже часть Нидвальденского музея."],
+"Kultur":["Culture","Культура"],
+"Chäslager":["Chäslager","Chäslager"],
+"Das ehemalige Käselager ist heute ein Kulturhaus mit Konzerten, Theater und Jazz.":["The former cheese store is now an arts centre with concerts, theatre and jazz.","Бывший сырный склад сегодня — культурный центр с концертами, театром и джазом."],
+"In der Nähe":["Nearby","Поблизости"],
+"Stansstad und der See":["Stansstad and the lake","Штансштад и озеро"],
+"Fünf Minuten mit dem Zug, und Sie stehen am Ufer des Vierwaldstättersees. Im Sommer locken Baden und Schifffahrten nach Luzern.":["Five minutes by train and you are on the shore of Lake Lucerne. In summer, swimming and boat trips to Lucerne beckon.","Пять минут на поезде — и вы на берегу Фирвальдштетского озера. Летом можно купаться и плавать на кораблике до Люцерна."],
+"Feiertage im Kanton Nidwalden":["Public holidays in the canton of Nidwalden","Праздники в кантоне Нидвальден"],
+"Die gesetzlichen Feiertage des Kantons. An diesen Tagen sind Verwaltung, Schulen und die meisten Geschäfte geschlossen. Die beweglichen Feiertage werden ab dem Osterdatum automatisch berechnet.":["The canton's official public holidays. On these days offices, schools and most shops are closed. Movable holidays are calculated automatically from the date of Easter.","Официальные праздники кантона. В эти дни закрыты учреждения, школы и большинство магазинов. Переходящие праздники рассчитываются автоматически от даты Пасхи."],
+"Jahr":["Year","Год"],
+"Datum":["Date","Дата"],
+"Feiertag":["Holiday","Праздник"],
+"Art":["Type","Тип"],
+"Noch":["Time left","Осталось"],
+"Die Liste umfasst 14 Feiertage pro Jahr gemäss kantonalem Feiertagskalender. Vor wichtigen Planungen bitte die aktuelle Liste auf":["The list contains 14 public holidays per year according to the cantonal calendar. Before making important plans, please check the current list on","В списке 14 праздников в год по кантональному календарю. Перед важными планами проверьте актуальный список на"],
+"prüfen. Der 1. August ist der einzige eidgenössisch festgelegte Feiertag.":["— 1 August is the only public holiday fixed at federal level.","— 1 августа единственный праздник, установленный на федеральном уровне."],
+"Schulferien 2026/27":["School holidays 2026/27","Школьные каникулы 2026/27"],
+"Die Schule Stans richtet sich nach dem kantonalen Ferienplan von Nidwalden. Grün sind die Ferien, gelb die kurzen Brücken über die Feiertage.":["Stans schools follow the cantonal holiday plan of Nidwalden. Holidays are shown in green, short bridge days around public holidays in yellow.","Школы Штанса следуют кантональному графику каникул Нидвальдена. Зелёным отмечены каникулы, жёлтым — короткие «мосты» вокруг праздников."],
+"Quelle: Ferienplan":["Source: holiday plan","Источник: график каникул"],
+". Einzelne Schulen können zusätzliche freie Tage haben, bitte direkt bei der Schule nachfragen.":[". Individual schools may have extra days off; please check directly with the school.",". В отдельных школах могут быть дополнительные выходные, уточняйте в школе."],
+"Veranstaltungskalender":["Events calendar","Календарь событий"],
+"Anlässe im Jahreslauf":["Events through the year","События в течение года"],
+"Fasnacht, Musik, Märkte und Dorffeste. Klicken Sie auf einen Anlass, um alle Details zu sehen. Feste Daten werden automatisch berechnet, die übrigen Termine veröffentlichen die Veranstalter jeweils neu.":["Carnival, music, markets and village festivals. Click an event to see all the details. Fixed dates are calculated automatically; the organisers publish the other dates each year.","Карнавал, музыка, ярмарки и деревенские праздники. Нажмите на событие, чтобы увидеть подробности. Фиксированные даты рассчитываются автоматически, остальные организаторы публикуют каждый год."],
+"So kommen Sie nach Stans":["How to get to Stans","Как добраться до Штанса"],
+"Stans liegt an der Zentralbahn-Linie Luzern–Engelberg. Die Züge fahren im Halbstundentakt, und der Bahnhof ist nur zwei Gehminuten vom Dorfplatz entfernt.":["Stans is on the Zentralbahn line from Lucerne to Engelberg. Trains run every half hour, and the station is just a two-minute walk from the village square.","Штанс находится на линии Zentralbahn Люцерн–Энгельберг. Поезда ходят каждые полчаса, а вокзал в двух минутах ходьбы от площади."],
+"Luzern":["Lucerne","Люцерн"],
+"ca. 15 Min.":["approx. 15 min","ок. 15 мин"],
+"Zentralbahn, direkt":["Zentralbahn, direct","Zentralbahn, напрямую"],
+"Verbindung auf SBB.ch":["Connection on SBB.ch","Маршрут на SBB.ch"],
+"Engelberg":["Engelberg","Энгельберг"],
+"ca. 40 Min.":["approx. 40 min","ок. 40 мин"],
+"Zürich HB":["Zurich HB","Цюрих HB"],
+"ca. 1 Std. 15":["approx. 1 h 15","ок. 1 ч 15 мин"],
+"umsteigen in Luzern":["change in Lucerne","пересадка в Люцерне"],
+"Mit dem Auto":["By car","На машине"],
+"Autobahn, Ausfahrt Stans-Nord / Stans-Süd":["Motorway, exit Stans-Nord / Stans-Süd","Автомагистраль, съезд Stans-Nord / Stans-Süd"],
+"Gut zu wissen":["Good to know","Полезно знать"],
+"Geschäfte sind werktags meist bis 18.30 Uhr geöffnet, samstags bis 16 oder 17 Uhr. Sonntags und an Feiertagen bleiben sie geschlossen.":["Shops are usually open until 6.30 pm on weekdays and until 4 or 5 pm on Saturdays. They are closed on Sundays and public holidays.","Магазины в будни обычно работают до 18:30, в субботу до 16 или 17 часов. В воскресенье и праздники они закрыты."],
+"An Feiertagen gilt im öffentlichen Verkehr der Sonntagsfahrplan.":["On public holidays, public transport runs on the Sunday timetable.","В праздники транспорт ходит по воскресному расписанию."],
+"Notrufnummern: 112 (allgemein), 117 (Polizei), 118 (Feuerwehr), 144 (Sanität).":["Emergency numbers: 112 (general), 117 (police), 118 (fire brigade), 144 (ambulance).","Экстренные номера: 112 (общий), 117 (полиция), 118 (пожарные), 144 (скорая помощь)."],
+"Beste Reisezeit":["Best time to visit","Лучшее время для поездки"],
+"Juni bis September: Stanserhorn, See und Wandern.":["June to September: Stanserhorn, lake and hiking.","Июнь–сентябрь: Штансерхорн, озеро и походы."],
+"Januar und Februar: Fasnacht und Skifahren in Engelberg.":["January and February: carnival and skiing in Engelberg.","Январь и февраль: карнавал и лыжи в Энгельберге."],
+"April: Stanser Musiktage.":["April: Stans Music Days.","Апрель: фестиваль Stanser Musiktage."],
+"Nützliche Links":["Useful links","Полезные ссылки"],
+"Gemeinde Stans":["Municipality of Stans","Коммуна Штанс"],
+"Schule Stans, Ferienplan":["Stans schools, holiday plan","Школа Штанса, график каникул"],
+"Zentralbahn, Fahrplan":["Zentralbahn timetable","Расписание Zentralbahn"],
+"SBB Fahrplan nach Stans":["SBB timetable to Stans","Расписание SBB до Штанса"],
+"Schweiz Tourismus":["Switzerland Tourism","Швейцария Туризм"],
+"Schliessen":["Close","Закрыть"],
+"Informationsseite über Stans. Einwohnerzahl per 31.12.2024. Feiertage und Schulferien bitte auf den offiziellen Seiten von Gemeinde und Kanton prüfen.":["Information page about Stans. Population as of 31.12.2024. Please check public and school holidays on the official municipal and cantonal websites.","Информационная страница о Штансе. Население на 31.12.2024. Праздники и каникулы проверяйте на официальных сайтах коммуны и кантона."],
+"Tage":["days","дн."],"Std":["hrs","ч"],"Min":["min","мин"],"Sek":["sec","сек"],
+"Nächster Feiertag · noch":["Next holiday · in","Следующий праздник · через"],
+"nächster Feiertag":["next holiday","следующий праздник"],
+"vorbei":["past","прошёл"],"T":["d","д"],"heute":["today","сегодня"],
+"laufen · noch":["running · ends in","идут · ещё"],"beginnen in":["start in","начнутся через"],
+"Ferien laufen · enden in":["Holidays running · end in","Каникулы идут · закончатся через"],
+"Nächste Ferien · noch":["Next holidays · in","Следующие каникулы · через"],
+"Ferienübersicht August 2026 bis August 2027":["Holiday overview August 2026 to August 2027","Обзор каникул с августа 2026 по август 2027"],
+"Neujahr":["New Year's Day","Новый год"],"Jahresbeginn":["Start of the year","Начало года"],
+"Berchtoldstag":["St Berchtold's Day","День святого Бертольда"],"Tag nach Neujahr":["Day after New Year","День после Нового года"],
+"Josefstag":["St Joseph's Day","День святого Иосифа"],"Hl. Josef":["St Joseph","Святой Иосиф"],
+"Karfreitag":["Good Friday","Страстная пятница"],"Freitag vor Ostern":["Friday before Easter","Пятница перед Пасхой"],
+"Ostermontag":["Easter Monday","Пасхальный понедельник"],"Montag nach Ostern":["Monday after Easter","Понедельник после Пасхи"],
+"Auffahrt":["Ascension Day","Вознесение"],"Christi Himmelfahrt":["Ascension of Christ","Вознесение Господне"],
+"Pfingstmontag":["Whit Monday","Троицын понедельник"],"Montag nach Pfingsten":["Monday after Pentecost","Понедельник после Троицы"],
+"Fronleichnam":["Corpus Christi","Праздник Тела Христова"],"Hochfest mit Prozession":["Feast with procession","Торжество с процессией"],
+"Bundesfeier":["Swiss National Day","Национальный праздник"],"Schweizer Nationalfeiertag":["Swiss national holiday","День Швейцарии"],
+"Mariä Himmelfahrt":["Assumption Day","Успение Богородицы"],"Mariä Aufnahme in den Himmel":["Assumption of Mary","Взятие Девы Марии на небо"],
+"Allerheiligen":["All Saints' Day","День всех святых"],"Fest aller Heiligen":["Feast of all saints","Праздник всех святых"],
+"Mariä Empfängnis":["Immaculate Conception","Непорочное зачатие"],"Unbefleckte Empfängnis":["Immaculate Conception of Mary","Непорочное зачатие Девы Марии"],
+"Weihnachten":["Christmas Day","Рождество"],"Geburt Christi":["Birth of Christ","Рождество Христово"],
+"Stephanstag":["St Stephen's Day","День святого Стефана"],"Hl. Stephanus":["St Stephen","Святой Стефан"],
+"national":["national","национальный"],"katholisch":["Catholic","католический"],"christlich":["Christian","христианский"],"traditionell":["traditional","традиционный"],
+"Sommerferien":["Summer holidays","Летние каникулы"],"Herbstferien":["Autumn holidays","Осенние каникулы"],"Weihnachtsferien":["Christmas holidays","Рождественские каникулы"],
+"Fasnachtsferien":["Carnival holidays","Карнавальные каникулы"],"Osterferien":["Easter holidays","Пасхальные каникулы"],
+"Auffahrtsbrücke":["Ascension bridge","Мост на Вознесение"],"Fronleichnamsbrücke":["Corpus Christi bridge","Мост на Тело Христово"],
+"6 Wochen":["6 weeks","6 недель"],"2 Wochen":["2 weeks","2 недели"],"Do–So":["Thu–Sun","Чт–Вс"],
+"bar:Sommerferien":["Summer","Лето"],"bar:Herbstferien":["Autumn","Осень"],"bar:Weihnachtsferien":["Christmas","Рождество"],"bar:Fasnachtsferien":["Carnival","Карнавал"],"bar:Osterferien":["Easter","Пасха"],
+"Alle":["All","Все"],"Fasnacht":["Carnival","Карнавал"],"Musik & Konzerte":["Music & concerts","Музыка и концерты"],"Märkte":["Markets","Ярмарки"],"Feste & Bräuche":["Festivals & customs","Праздники и традиции"],"Ausflüge":["Outings","Поездки"],
+"laufend":["ongoing","постоянно"],"jetzt":["now","сейчас"],"morgen":["tomorrow","завтра"],"in":["in","через"],"Tagen":["days","дн."],"immer":["always","всегда"],
+"Wann":["When","Когда"],"Wo":["Where","Где"],"Höhepunkte":["Highlights","Главное"],"Tipp":["Tip","Совет"],"Mehr Infos":["More info","Подробнее"],
+"Gespeichert":["Saved","Сохранено"],"Merken":["Save","Сохранить"],
+"Noch keine Favoriten":["No favourites yet","Избранного пока нет"],
+"Tippen Sie auf den Stern bei Sehenswürdigkeiten oder Anlässen.":["Tap the star on sights or events.","Нажмите на звёздочку у достопримечательности или события."],
+"Anlass":["Event","Событие"],"Sehenswürdigkeit":["Sight","Достопримечательность"],"Entfernen":["Remove","Удалить"],
+"Zu Favoriten hinzufügen":["Add to favourites","Добавить в избранное"],"Aus Favoriten entfernen":["Remove from favourites","Убрать из избранного"],
+"Stans · Nidwalden":["Stans · Nidwalden","Штанс · Нидвальден"],
+"Suchen …":["Search …","Искать …"],
+"Tippen Sie, um die Seite zu durchsuchen":["Type to search the page","Начните вводить, чтобы искать по сайту"],
+"Keine Treffer für":["No results for","Ничего не найдено по запросу"],
+"Winterpause":["Winter break","Зимний перерыв"],"Saisonstart am":["Season starts on","Начало сезона"],"noch":["in","осталось"],
+"Ausserhalb der Betriebszeit":["Outside operating hours","Нерабочее время"],
+"Saison läuft · Bahnen fahren tagsüber gemäss Fahrplan":["Season running · trains run during the day according to the timetable","Сезон открыт · днём дороги работают по расписанию"],
+"Starker Wind am Gipfel":["Strong wind at the summit","Сильный ветер на вершине"],"Betrieb kann eingeschränkt sein":["Operation may be restricted","Работа может быть ограничена"],
+"Saison läuft":["Season running","Сезон открыт"],"Bahnen fahren gemäss Fahrplan":["Running according to the timetable","Работает по расписанию"],
+"Wetterdaten konnten nicht geladen werden.":["Weather data could not be loaded.","Не удалось загрузить погоду."],"Erneut versuchen":["Try again","Повторить"],
+"Gipfel (1898 m)":["Summit (1898 m)","Вершина (1898 м)"],"Wind am Gipfel":["Wind at the summit","Ветер на вершине"],"Böen":["gusts","порывы"],
+"Wetter am Gipfel":["Weather at the summit","Погода на вершине"],"Live-Status auf stanserhorn.ch":["Live status on stanserhorn.ch","Статус на stanserhorn.ch"],
+"Stans jetzt":["Stans now","Штанс сейчас"],"Gefühlt":["Feels like","Ощущается как"],"Wind":["Wind","Ветер"],"Feuchte":["Humidity","Влажность"],"Aktualisiert":["Updated","Обновлено"],"Heute":["Today","Сегодня"],
+"Klar":["Clear","Ясно"],"Überwiegend klar":["Mostly clear","Преимущественно ясно"],"Teilweise bewölkt":["Partly cloudy","Переменная облачность"],"Bedeckt":["Overcast","Пасмурно"],
+"Nebel":["Fog","Туман"],"Nebel mit Raureif":["Freezing fog","Туман с изморозью"],"Leichter Nieselregen":["Light drizzle","Лёгкая морось"],"Nieselregen":["Drizzle","Морось"],
+"Starker Nieselregen":["Heavy drizzle","Сильная морось"],"Gefrierender Nieselregen":["Freezing drizzle","Ледяная морось"],"Leichter Regen":["Light rain","Небольшой дождь"],
+"Regen":["Rain","Дождь"],"Starker Regen":["Heavy rain","Сильный дождь"],"Gefrierender Regen":["Freezing rain","Ледяной дождь"],"Leichter Schneefall":["Light snow","Небольшой снег"],
+"Schneefall":["Snow","Снег"],"Starker Schneefall":["Heavy snow","Сильный снег"],"Schneegriesel":["Snow grains","Снежная крупа"],"Regenschauer":["Rain showers","Ливни"],
+"Kräftige Regenschauer":["Heavy showers","Сильные ливни"],"Heftige Regenschauer":["Violent showers","Очень сильные ливни"],"Schneeschauer":["Snow showers","Снегопады"],
+"Starke Schneeschauer":["Heavy snow showers","Сильные снегопады"],"Gewitter":["Thunderstorm","Гроза"],"Gewitter mit Hagel":["Thunderstorm with hail","Гроза с градом"]
+};
+window.t=s=>{if(window.LANG==='de'||s==null)return s;const e=window.I18N[s];if(!e){if(String(s).startsWith('bar:'))return s.slice(4);return s;}return e[window.LANG==='en'?0:1]||s;};
+</script>
+<script>
 (function(){
-document.documentElement.lang='de-CH';
-const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-const MSHORT=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const L=()=>window.LANG,t=s=>window.t(s);
+const MON={de:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+ en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+ ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря']};
+const MSH={de:['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ru:['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек']};
+const WDS={de:['So','Mo','Di','Mi','Do','Fr','Sa'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ru:['Вс','Пн','Вт','Ср','Чт','Пт','Сб']};
+let MONTHS,MSHORT,WD;function setArrays(){MONTHS=MON[L()];MSHORT=MSH[L()];WD=WDS[L()];}setArrays();
 const D=(y,m,d)=>new Date(y,m-1,d);
 const add=(dt,n)=>{const x=new Date(dt);x.setDate(x.getDate()+n);return x;};
 const today=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());})();
-const fmt=d=>`${d.getDate()}. ${MONTHS[d.getMonth()]}`;
+const fmt=d=>`${d.getDate()}${L()==='de'?'.':''} ${MONTHS[d.getMonth()]}`;
 const fmtS=d=>`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
 const days=(a,b)=>Math.round((b-a)/864e5);
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);const mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return D(y,mo,da);}
@@ -602,9 +1037,9 @@ function holidays(y){const e=easter(y);return [
 const TYPE={nat:['national','p-nat'],cat:['katholisch','p-cat'],chr:['christlich','p-chr'],sec:['traditionell','p-sec']};
 const all=[...holidays(today.getFullYear()),...holidays(today.getFullYear()+1)];
 const nx=all.find(h=>h[0]>=today);
-const CLOCK=`<div class="clock" aria-hidden="true"><div class="u2"><b data-k="d">0</b><small>Tage</small></div><span class="sep">:</span><div class="u2"><b data-k="h">00</b><small>Std</small></div><span class="sep">:</span><div class="u2"><b data-k="m">00</b><small>Min</small></div><span class="sep">:</span><div class="u2"><b data-k="s">00</b><small>Sek</small></div></div>`;
+const CLOCK=()=>`<div class="clock" aria-hidden="true"><div class="u2"><b data-k="d">0</b><small>${t('Tage')}</small></div><span class="sep">:</span><div class="u2"><b data-k="h">00</b><small>${t('Std')}</small></div><span class="sep">:</span><div class="u2"><b data-k="m">00</b><small>${t('Min')}</small></div><span class="sep">:</span><div class="u2"><b data-k="s">00</b><small>${t('Sek')}</small></div></div>`;
 function renderNext(){const el=document.getElementById('next');if(!nx){el.textContent='';return;}
- el.innerHTML=`${CLOCK}<div class="info"><div class="eyebrow">Nächster Feiertag · noch</div><b style="font-size:1.15rem">${nx[1]}</b><div style="color:var(--muted)">${nx[2]} · ${WD[nx[0].getDay()]}, ${fmt(nx[0])} ${nx[0].getFullYear()}</div></div>`;
+ el.innerHTML=`${CLOCK()}<div class="info"><div class="eyebrow">${t('Nächster Feiertag · noch')}</div><b style="font-size:1.15rem">${t(nx[1])}</b><div style="color:var(--muted)">${t(nx[2])} · ${WD[nx[0].getDay()]}, ${fmt(nx[0])} ${nx[0].getFullYear()}</div></div>`;
  el.dataset.t=+nx[0];}
 let curYear=null;
 function moveInd(){const ind=document.querySelector('.seg-ind'),b=document.querySelector('.seg button[aria-pressed="true"]');if(ind&&b){ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px';}}
@@ -613,7 +1048,7 @@ function renderYear(y,animate){if(y===curYear)return;curYear=y;
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.y===y)));moveInd();
  const tb=document.getElementById('hol');
  const build=()=>{tb.innerHTML=holidays(y).map(h=>{const past=h[0]<today,isN=nx&&+h[0]===+nx[0];const [tn,tc]=TYPE[h[3]];
-  return `<tr class="${past?'past':''} ${isN?'is-next':''}"><td class="d">${WD[h[0].getDay()]} ${fmtS(h[0])}</td><td><b>${h[1]}</b><span class="de">${h[2]}${isN?' · nächster Feiertag':''}${past?' · vorbei':''}</span></td><td><span class="pill ${tc}">${tn}</span></td><td class="left" data-t="${+h[0]}">${past?'vorbei':''}</td></tr>`;}).join('');
+  return `<tr class="${past?'past':''} ${isN?'is-next':''}"><td class="d">${WD[h[0].getDay()]} ${fmtS(h[0])}</td><td><b>${t(h[1])}</b><span class="de">${t(h[2])}${isN?' · '+t('nächster Feiertag'):''}${past?' · '+t('vorbei'):''}</span></td><td><span class="pill ${tc}">${t(tn)}</span></td><td class="left" data-t="${+h[0]}">${past?t('vorbei'):''}</td></tr>`;}).join('');
   tickAll();};
  if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){tb.classList.add('out');setTimeout(()=>{build();tb.classList.remove('out');playRows();},260);}else build();
  try{localStorage.setItem('stans-year',y)}catch(e){}}
@@ -621,17 +1056,16 @@ addEventListener('resize',moveInd);addEventListener('load',moveInd);if(document.
 // live countdowns (update every second)
 function pad(n){return String(n).padStart(2,'0');}
 function split(ms){const s=Math.max(0,Math.floor(ms/1000));return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};}
-const hms=p=>`${p.d} T ${pad(p.h)}:${pad(p.m)}:${pad(p.s)}`;
+const hms=p=>`${p.d} ${t('T')} ${pad(p.h)}:${pad(p.m)}:${pad(p.s)}`;
 function tickAll(){const now=Date.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  document.querySelectorAll('.next[data-t]').forEach(el=>{const p=split(+el.dataset.t-now),v={d:String(p.d),h:pad(p.h),m:pad(p.m),s:pad(p.s)};
   el.querySelectorAll('[data-k]').forEach(b=>{const nv=v[b.dataset.k];if(b.textContent!==nv){b.textContent=nv;if(!still){b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick');}}});});
- document.querySelectorAll('td.left[data-t]').forEach(td=>{const dl=+td.dataset.t-now;td.textContent=dl<=-864e5?'vorbei':dl<=0?'heute':hms(split(dl));});
- document.querySelectorAll('.fe .live').forEach(el=>{const s=+el.dataset.s,e=+el.dataset.e;el.textContent=now>=e?'vorbei':now>=s?`laufen · noch ${hms(split(e-now))}`:`beginnen in ${hms(split(s-now))}`;});}
+ document.querySelectorAll('td.left[data-t]').forEach(td=>{const dl=+td.dataset.t-now;td.textContent=dl<=-864e5?t('vorbei'):dl<=0?t('heute'):hms(split(dl));});
+ document.querySelectorAll('.fe .live').forEach(el=>{const s=+el.dataset.s,e=+el.dataset.e;el.textContent=now>=e?t('vorbei'):now>=s?`${t('laufen · noch')} ${hms(split(e-now))}`:`${t('beginnen in')} ${hms(split(s-now))}`;});}
 setInterval(tickAll,1000);
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>renderYear(+b.dataset.y,true)));
 let y0=today.getFullYear();try{const s=+localStorage.getItem('stans-year');if(s>=2026&&s<=2028)y0=s;}catch(e){}
 if(y0<2026||y0>2028)y0=2026;
-renderNext();renderYear(y0);
 
 // school holidays 2026/27 (Nidwalden / Schule Stans)
 const F=[
@@ -643,33 +1077,108 @@ const F=[
  ['Auffahrtsbrücke','Do–So',D(2027,5,6),D(2027,5,9),1],
  ['Fronleichnamsbrücke','Do–So',D(2027,5,27),D(2027,5,30),1],
  ['Sommerferien','6 Wochen',D(2027,7,3),D(2027,8,15),0]];
+function renderSchool(){
 document.getElementById('ferien').innerHTML=F.map(f=>{const len=days(f[2],f[3])+1;const now=today>=f[2]&&today<=f[3],done=today>f[3];
- return `<div class="fe ${now?'now':''} ${done?'done':''}"><div class="n"><b>${f[0]}</b><em>${len} Tage</em></div><div class="dt">${fmtS(f[2])} – ${fmtS(f[3])}</div><div class="st">${f[1]}</div><div class="live" data-s="${+f[2]}" data-e="${+add(f[3],1)}"></div></div>`;}).join('');
+ return `<div class="fe ${now?'now':''} ${done?'done':''}"><div class="n"><b>${t(f[0])}</b><em>${len} ${t('Tage')}</em></div><div class="dt">${fmtS(f[2])} – ${fmtS(f[3])}</div><div class="st">${t(f[1])}</div><div class="live" data-s="${+f[2]}" data-e="${+add(f[3],1)}"></div></div>`;}).join('');
 // big countdown to the next (or current) school holidays
-(()=>{const el=document.getElementById('fnext');const n=new Date();
+(()=>{const el=document.getElementById('fnext');if(!el)return;const n=new Date();
  const cur=F.find(f=>n>=f[2]&&n<add(f[3],1)),nxt=F.find(f=>f[2]>n);const f=cur||nxt;if(!f){el.remove();return;}
  el.classList.toggle('running',!!cur);
- el.innerHTML=`${CLOCK}<div class="info"><div class="eyebrow">${cur?'Ferien laufen · enden in':'Nächste Ferien · noch'}</div><b style="font-size:1.15rem">${f[0]}</b><div style="color:var(--muted)">${fmtS(f[2])} – ${fmtS(f[3])} · ${f[1]}</div></div>`;
+ el.innerHTML=`${CLOCK()}<div class="info"><div class="eyebrow">${cur?t('Ferien laufen · enden in'):t('Nächste Ferien · noch')}</div><b style="font-size:1.15rem">${t(f[0])}</b><div style="color:var(--muted)">${fmtS(f[2])} – ${fmtS(f[3])} · ${t(f[1])}</div></div>`;
  el.dataset.t=+(cur?add(f[3],1):f[2]);})();
-tickAll();
 const B0=D(2026,8,1),B1=D(2027,8,31),span=days(B0,B1);const pct=d=>Math.max(0,Math.min(100,days(B0,d)/span*100));
+const short=n=>L()==='de'?n.replace('ferien','').replace('brücke',''):t('bar:'+n);
 let bh='';for(let m=0;m<13;m++){const d=new Date(2026,7+m,1);bh+=`<div class="m" style="left:${pct(d)}%"><span>${MSHORT[d.getMonth()]}</span></div>`;}
-F.forEach(f=>{if(f[3]<B0)return;const l=pct(f[2]),r=pct(add(f[3],1));bh+=`<div class="h ${f[4]?'short':''}" style="left:${l}%;width:${Math.max(r-l,0.6)}%" title="${f[0]}: ${fmtS(f[2])}–${fmtS(f[3])}">${r-l>5?f[0].replace('ferien','').replace('brücke',''):''}</div>`;});
-if(today>=B0&&today<=B1)bh+=`<div class="today" style="left:${pct(today)}%"></div>`;
+F.forEach(f=>{if(f[3]<B0)return;const l=pct(f[2]),r=pct(add(f[3],1));bh+=`<div class="h ${f[4]?'short':''}" style="left:${l}%;width:${Math.max(r-l,0.6)}%" title="${t(f[0])}: ${fmtS(f[2])}–${fmtS(f[3])}">${r-l>5?short(f[0]):''}</div>`;});
+if(today>=B0&&today<=B1)bh+=`<div class="today" data-l="${t('heute')}" style="left:${pct(today)}%"></div>`;
 document.getElementById('bar').innerHTML=bh;
+document.getElementById('bar').setAttribute('aria-label',t('Ferienübersicht August 2026 bis August 2027'));}
 
-// events (Fasnacht computed from Easter)
-const fy=today>add(easter(today.getFullYear()),-46)?today.getFullYear()+1:today.getFullYear();const fe=easter(fy);
-const EV=[
- [`${fmt(add(fe,-52))} ${fy}`,'Fasnacht',`Masken, Guggenmusigen und Umzüge. Los geht es am Schmutzigen Donnerstag (${fmt(add(fe,-52))}), die Höhepunkte sind Güdismontag und Güdisdienstag (${fmt(add(fe,-48))}–${fmt(add(fe,-47))}).`],
- ['19. März','Josefstag','Kantonaler Feiertag: In Nidwalden ist frei, viele Familien zieht es in die Berge oder an den See.'],
- ['April','Stanser Musiktage','Musikfestival mit Künstlerinnen und Künstlern aus aller Welt: mehrere Tage Konzerte auf Bühnen und in Sälen im ganzen Dorfkern.'],
- ['Mai/Juni','Fronleichnam','Feierliche Prozession durch das Dorf mit Musikgesellschaft und Fahnen, eine lebendige katholische Tradition.'],
- ['1. August','Bundesfeier','Festansprache, Lampions, Höhenfeuer auf den Hügeln und Feuerwerk über dem Tal.'],
- ['Oktober/November','Älplerchilbi','Herbstfest der Älplerinnen und Älpler mit Trachten, Musik, Umzug und Festessen.'],
- ['Dezember','Advent und Weihnachten','Weihnachtsbeleuchtung am Dorfplatz, Adventskonzerte in der Kirche und Marktstände.'],
- ['April–November','Saison am Stanserhorn','Solange die Bahn fährt: Sonnenuntergangsfahrten, Abende am Feuer und Familientage auf dem Gipfel. Daten auf stanserhorn.ch.']];
-document.getElementById('events').innerHTML=EV.map(e=>`<div class="e"><span class="when">${e[0]}</span><div><h3>${e[1]}</h3><p>${e[2]}</p></div></div>`).join('');
+// ---- event calendar ----
+// each event: id, category, a date finder (exact dates) or approximate months, link, texts per language
+// texts: [title, short, where, when-label (for approximate dates), description, highlights[], tip]
+const yr=today.getFullYear();
+const nextOf=f=>{for(const y of [yr,yr+1]){const r=f(y);if(r&&r[1]>=today)return r;}return null;};
+const CAL=[
+ {id:'fasnacht',cat:'fasnacht',find:()=>nextOf(y=>{const e=easter(y);return [add(e,-52),add(e,-47)];}),link:'https://www.stans.ch',tx:{
+  de:['Fasnacht','Guggenmusigen, Masken und Umzüge: sechs Tage Ausnahmezustand im Dorf.','Dorfplatz und ganzer Dorfkern','Februar/März','Die Stanser Fasnacht gehört zu den grossen Traditionen der Zentralschweiz. Sie beginnt am Schmutzigen Donnerstag und endet am Güdisdienstag, dem Tag vor Aschermittwoch.',['Schmutziger Donnerstag: früh am Morgen startet die Fasnacht mit lautem Auftakt im Dorf','Guggenmusigen spielen in Gassen, Beizen und auf dem Dorfplatz','Güdismontag und Güdisdienstag: Umzüge mit Wagen, Masken und Kostümen','Kinderfasnacht mit eigenem Umzug für die Kleinen'],'Warm anziehen und Ohrstöpsel für Kinder mitnehmen: Guggenmusigen sind laut!'],
+  en:['Carnival (Fasnacht)','Brass bands, masks and parades: six days of happy chaos in the village.','Village square and old town','February/March','The Stans Fasnacht is one of the great traditions of Central Switzerland. It begins on "Dirty Thursday" and ends on Shrove Tuesday, the day before Ash Wednesday.',['Dirty Thursday: carnival starts early in the morning with a loud opening in the village','Guggenmusigen (carnival brass bands) play in the lanes, inns and on the square','Monday and Tuesday: parades with floats, masks and costumes','Children\'s carnival with its own parade'],'Dress warmly and bring earplugs for children: the brass bands are loud!'],
+  ru:['Фаснахт (карнавал)','Духовые оркестры, маски и шествия: шесть дней весёлого безумия в деревне.','Деревенская площадь и весь старый центр','Февраль/март','Карнавал Фаснахт в Штансе — одна из главных традиций Центральной Швейцарии. Он начинается в «грязный четверг» и заканчивается во вторник накануне Пепельной среды.',['«Грязный четверг»: карнавал начинается рано утром с громкого открытия','Карнавальные оркестры «гуггенмузиг» играют на улицах, в ресторанах и на площади','Понедельник и вторник: шествия с платформами, масками и костюмами','Детский карнавал со своим шествием'],'Одевайтесь теплее и возьмите детям беруши: оркестры очень громкие!']}},
+ {id:'musiktage',cat:'musik',find:()=>{const s=D(2027,4,7),e=D(2027,4,11);return e>=today?[s,e]:null;},approx:[4,4],link:'https://www.stansermusiktage.ch',tx:{
+  de:['Stanser Musiktage','Internationales Musikfestival: fünf Tage Konzerte im ganzen Dorf.','Bühnen und Säle im Dorfkern','April','Die Stanser Musiktage sind eines der bekanntesten Musikfestivals der Zentralschweiz. 2026 fand bereits die 30. Ausgabe statt. Die nächste Ausgabe ist vom 7. bis 11. April 2027.',['Musik aus aller Welt: von Weltmusik über Jazz bis Pop','Konzerte in Sälen, Kirchen und Bars im Dorfkern','Rahmenprogramm mit Konzerten im Freien','Wettbewerb für junge Bands aus Nid- und Obwalden'],'Beliebte Konzerte sind schnell ausverkauft. Tickets früh auf der Festivalseite sichern.'],
+  en:['Stans Music Days','International music festival: five days of concerts all over the village.','Stages and halls in the old town','April','The Stanser Musiktage are one of the best-known music festivals in Central Switzerland. The 30th edition took place in 2026. The next edition runs from 7 to 11 April 2027.',['Music from all over the world: from world music and jazz to pop','Concerts in halls, churches and bars in the old town','Side programme with open-air concerts','Competition for young bands from Nidwalden and Obwalden'],'Popular concerts sell out fast. Get tickets early on the festival website.'],
+  ru:['Stanser Musiktage','Международный музыкальный фестиваль: пять дней концертов по всей деревне.','Сцены и залы в историческом центре','Апрель','Stanser Musiktage — один из самых известных музыкальных фестивалей Центральной Швейцарии. В 2026 году прошёл уже 30-й фестиваль. Следующий пройдёт с 7 по 11 апреля 2027 года.',['Музыка со всего мира: от world music и джаза до попа','Концерты в залах, церквях и барах в центре','Дополнительная программа с концертами под открытым небом','Конкурс для молодых групп из Нидвальдена и Обвальдена'],'Билеты на популярные концерты быстро заканчиваются, покупайте их заранее на сайте фестиваля.']}},
+ {id:'chaeslager',cat:'musik',approx:[1,12],link:'https://www.chaeslager.ch',tx:{
+  de:['Konzerte im Chäslager','Kulturhaus im ehemaligen Käselager: Konzerte, Theater, Lesungen und Film.','Kulturhaus Chäslager, Stans','ganzjährig','Im ehemaligen Käselager mitten in Stans ist heute ein Kulturhaus untergebracht. Das Programm reicht von Jazz und Singer-Songwritern über Theater und Lesungen bis zu Kunst und Film.',['Jazz, Pop, Folk und Weltmusik in intimer Atmosphäre','Theater, Lesungen und Filmabende','Ausstellungen und Kunst','Bar vor und nach den Vorstellungen'],'Das aktuelle Programm steht auf chaeslager.ch.'],
+  en:['Concerts at the Chäslager','Arts centre in a former cheese store: concerts, theatre, readings and film.','Chäslager arts centre, Stans','all year','A former cheese warehouse in the heart of Stans is now an arts centre. The programme ranges from jazz and singer-songwriters to theatre, readings, art and film.',['Jazz, pop, folk and world music in an intimate setting','Theatre, readings and film nights','Exhibitions and art','Bar before and after the shows'],'The current programme is on chaeslager.ch.'],
+  ru:['Концерты в Chäslager','Культурный центр в бывшем сырном складе: концерты, театр, чтения и кино.','Культурный центр Chäslager, Штанс','круглый год','В бывшем сырном складе в центре Штанса теперь культурный центр. В программе джаз и авторская песня, театр, литературные чтения, искусство и кино.',['Джаз, поп, фолк и world music в камерной атмосфере','Театр, чтения и киновечера','Выставки и искусство','Бар до и после выступлений'],'Актуальная программа — на сайте chaeslager.ch.']}},
+ {id:'josefstag',cat:'fest',find:()=>nextOf(y=>[D(y,3,19),D(y,3,19)]),link:'https://www.nw.ch',tx:{
+  de:['Josefstag','Kantonaler Feiertag zu Ehren des heiligen Josef.','ganzer Kanton Nidwalden','19. März','Der 19. März ist in Nidwalden ein Feiertag. Schulen, Verwaltung und die meisten Geschäfte sind geschlossen.',['Gottesdienste in der Pfarrkirche','Beliebter Tag für Ausflüge in die Berge oder an den See','Im öffentlichen Verkehr gilt der Sonntagsfahrplan'],'Einkäufe am Vortag erledigen, die Läden bleiben zu.'],
+  en:['St Joseph\'s Day','Cantonal public holiday in honour of St Joseph.','entire canton of Nidwalden','19 March','19 March is a public holiday in Nidwalden. Schools, offices and most shops are closed.',['Church services in the parish church','A popular day for trips to the mountains or the lake','Public transport runs on the Sunday timetable'],'Do your shopping the day before, shops stay closed.'],
+  ru:['День святого Иосифа','Кантональный праздник в честь святого Иосифа.','весь кантон Нидвальден','19 марта','19 марта в Нидвальдене выходной день. Школы, администрация и большинство магазинов закрыты.',['Богослужения в приходской церкви','Популярный день для поездок в горы или на озеро','Транспорт ходит по воскресному расписанию'],'Покупки лучше сделать накануне: магазины будут закрыты.']}},
+ {id:'fronleichnam',cat:'fest',find:()=>nextOf(y=>{const d=add(easter(y),60);return [d,d];}),link:'https://www.stans.ch',tx:{
+  de:['Fronleichnam','Feierliche Prozession durch das Dorf.','Pfarrkirche und Dorfkern','Mai/Juni','Fronleichnam ist eines der wichtigsten katholischen Feste in Nidwalden. Nach dem Gottesdienst zieht eine Prozession durch die geschmückten Gassen.',['Prozession mit Musikgesellschaft, Fahnen und Trachten','Geschmückte Häuser und Altäre im Dorf','Kantonaler Feiertag'],'Am Morgen früh kommen, um die Prozession von Anfang an zu sehen.'],
+  en:['Corpus Christi','Solemn procession through the village.','Parish church and old town','May/June','Corpus Christi is one of the most important Catholic feasts in Nidwalden. After the service, a procession winds through the decorated lanes.',['Procession with brass band, flags and traditional costumes','Decorated houses and altars in the village','Cantonal public holiday'],'Come early in the morning to see the procession from the start.'],
+  ru:['Праздник Тела Христова','Торжественная процессия через деревню.','Приходская церковь и центр','Май/июнь','Праздник Тела Христова — один из важнейших католических праздников Нидвальдена. После богослужения процессия проходит по украшенным улицам.',['Процессия с оркестром, флагами и народными костюмами','Украшенные дома и алтари в деревне','Кантональный выходной день'],'Приходите пораньше утром, чтобы увидеть процессию с самого начала.']}},
+ {id:'bundesfeier',cat:'fest',find:()=>nextOf(y=>[D(y,8,1),D(y,8,1)]),link:'https://www.stans.ch',tx:{
+  de:['Bundesfeier 1. August','Der Schweizer Nationalfeiertag mit Feuer und Feuerwerk.','Dorfplatz und Hügel rund um Stans','1. August','Am 1. August feiert die Schweiz die Gründung der Eidgenossenschaft von 1291. Nidwalden war als Teil von Unterwalden einer der drei Gründungsorte.',['Festansprache und Musik','Lampions und Höhenfeuer auf den Hügeln','Feuerwerk über dem Tal'],'Abends lohnt sich ein Platz mit Blick auf die Höhenfeuer der Berge ringsum.'],
+  en:['Swiss National Day','Switzerland\'s national holiday with bonfires and fireworks.','Village square and hills around Stans','1 August','On 1 August Switzerland celebrates the founding of the Confederation in 1291. As part of Unterwalden, Nidwalden was one of the three founding cantons.',['Official speech and music','Lanterns and bonfires on the hills','Fireworks over the valley'],'In the evening, find a spot with a view of the bonfires on the surrounding mountains.'],
+  ru:['Национальный праздник 1 августа','День Швейцарии с кострами и фейерверком.','Площадь и холмы вокруг Штанса','1 августа','1 августа Швейцария празднует основание Конфедерации в 1291 году. Нидвальден, как часть Унтервальдена, был одним из трёх кантонов-основателей.',['Праздничная речь и музыка','Фонарики и костры на холмах','Фейерверк над долиной'],'Вечером найдите место с видом на костры на окрестных горах.']}},
+ {id:'chilbi',cat:'fest',approx:[10,11],link:'https://www.stans.ch',tx:{
+  de:['Älplerchilbi','Herbstfest der Älplerinnen und Älpler.','Dorf und Festlokale','Herbst','Wenn das Vieh von den Alpen zurück ist, feiern die Älplerinnen und Älpler ihr Fest. Die Älplerchilbi ist ein Stück gelebtes Brauchtum in Nidwalden.',['Umzug in Trachten mit Musik','Traditionelle Älplerreden mit Witz und Spott','Festessen und Tanz am Abend'],'Die Daten legt die Älplergesellschaft jedes Jahr neu fest, Infos auf stans.ch.'],
+  en:['Älplerchilbi (Alpine festival)','Autumn festival of the alpine herders.','Village and festival venues','autumn','When the cattle are back from the alpine pastures, the herders celebrate. The Älplerchilbi is a living piece of Nidwalden folklore.',['Parade in traditional costume with music','Traditional speeches full of wit and teasing','Festive dinner and dancing in the evening'],'The date is set anew each year; check stans.ch.'],
+  ru:['Альплерхильби','Осенний праздник альпийских пастухов.','Деревня и праздничные залы','осень','Когда скот возвращается с альпийских пастбищ, пастухи устраивают праздник. Альплерхильби — живая народная традиция Нидвальдена.',['Шествие в народных костюмах с музыкой','Традиционные шуточные речи пастухов','Праздничный ужин и танцы вечером'],'Дату каждый год назначают заново, подробности на stans.ch.']}},
+ {id:'advent',cat:'markt',approx:[12,12],link:'https://www.stans.ch',tx:{
+  de:['Advent und Weihnachtsmarkt','Lichter am Dorfplatz, Marktstände und Adventskonzerte.','Dorfplatz und Pfarrkirche','Dezember','Im Advent leuchtet der Dorfplatz. Marktstände mit Glühwein, Gebäck und Handwerk laden zum Verweilen ein, in der Kirche finden Adventskonzerte statt.',['Weihnachtsbeleuchtung im Dorfkern','Stände mit Glühwein, Guetzli und Geschenken','Adventskonzerte in der Pfarrkirche'],'Die Marktdaten werden jeweils im Herbst auf stans.ch publiziert.'],
+  en:['Advent and Christmas market','Lights on the square, market stalls and Advent concerts.','Village square and parish church','December','During Advent the village square is lit up. Stalls with mulled wine, biscuits and crafts invite you to linger, and Advent concerts take place in the church.',['Christmas lights in the old town','Stalls with mulled wine, biscuits and gifts','Advent concerts in the parish church'],'Market dates are published each autumn on stans.ch.'],
+  ru:['Адвент и рождественская ярмарка','Огни на площади, ярмарочные палатки и концерты.','Площадь и приходская церковь','декабрь','В Адвент площадь украшают огнями. Палатки с глинтвейном, печеньем и ремёслами приглашают задержаться, а в церкви проходят предрождественские концерты.',['Рождественская иллюминация в центре','Палатки с глинтвейном, печеньем и подарками','Концерты Адвента в приходской церкви'],'Даты ярмарки публикуются каждую осень на stans.ch.']}},
+ {id:'maerkte',cat:'markt',approx:[4,10],link:'https://www.stans.ch',tx:{
+  de:['Märkte im Dorf','Regionale Produkte, Handwerk und Begegnungen am Dorfplatz.','Dorfplatz Stans','Frühling bis Herbst','Vom Frühling bis in den Herbst gibt es in Stans immer wieder Märkte mit Produkten aus der Region.',['Käse, Brot, Gemüse und Spezialitäten aus Nidwalden','Handwerk und Kunsthandwerk','Treffpunkt für Einheimische und Gäste'],'Aktuelle Markttage finden Sie im Veranstaltungskalender auf stans.ch.'],
+  en:['Village markets','Regional produce, crafts and meeting people on the square.','Stans village square','spring to autumn','From spring to autumn, Stans regularly hosts markets with produce from the region.',['Cheese, bread, vegetables and Nidwalden specialities','Crafts and handmade goods','A meeting place for locals and visitors'],'Current market days are in the events calendar on stans.ch.'],
+  ru:['Ярмарки в деревне','Местные продукты, ремёсла и встречи на площади.','Деревенская площадь Штанса','весна–осень','С весны до осени в Штансе регулярно проходят ярмарки с продуктами из региона.',['Сыр, хлеб, овощи и деликатесы Нидвальдена','Ремёсла и изделия ручной работы','Место встречи местных жителей и гостей'],'Актуальные даты ярмарок — в календаре событий на stans.ch.']}},
+ {id:'stanserhorn',cat:'ausflug',find:()=>{const s=D(2027,4,10);return s>=today?[s,s]:null;},approx:[4,11],link:'https://www.stanserhorn.ch',tx:{
+  de:['Saisonstart Stanserhorn','Die CabriO-Bahn erwacht aus dem Winterschlaf.','Talstation beim Bahnhof Stans','April–November','Im Winter ruhen Bahnen und Drehrestaurant. Am 10. April 2027 startet die neue Saison: mit der historischen Standseilbahn von 1893 und der CabriO mit offenem Oberdeck auf 1898 m.',['Fahrt im offenen Oberdeck der CabriO','Drehrestaurant und Gipfelrundweg mit Murmeltieren','Sonnenuntergangsfahrten an Sommerabenden'],'Bei schönem Wetter früh fahren: Die Aussicht ist morgens am klarsten.'],
+  en:['Stanserhorn season opening','The CabriO cable car wakes up from its winter sleep.','Valley station next to Stans railway station','April–November','In winter the cable cars and the revolving restaurant rest. The new season starts on 10 April 2027, with the historic 1893 funicular and the CabriO with its open upper deck up to 1,898 m.',['Ride on the open upper deck of the CabriO','Revolving restaurant and summit trail with marmots','Sunset rides on summer evenings'],'On fine days go early: the view is clearest in the morning.'],
+  ru:['Открытие сезона на Штансерхорне','Канатная дорога CabriO просыпается после зимы.','Нижняя станция у вокзала Штанса','апрель–ноябрь','Зимой дороги и вращающийся ресторан отдыхают. Новый сезон начнётся 10 апреля 2027 года: с историческим фуникулёром 1893 года и CabriO с открытой верхней палубой на высоту 1898 м.',['Поездка на открытой верхней палубе CabriO','Вращающийся ресторан и тропа по вершине с сурками','Поездки на закат летними вечерами'],'В хорошую погоду поезжайте с утра: вид утром самый ясный.']}}
+];
+const CATS=[['all','Alle'],['fasnacht','Fasnacht'],['musik','Musik & Konzerte'],['markt','Märkte'],['fest','Feste & Bräuche'],['ausflug','Ausflüge']];
+let calCat='all';
+const occ=ev=>{const r=ev.find&&ev.find();if(r)return {s:r[0],e:r[1],exact:true};
+ const [m0,m1]=ev.approx||[1,12];const m=today.getMonth()+1;
+ if(m0===1&&m1===12)return {s:today,e:today,exact:false,always:true};
+ if(m>=m0&&m<=m1)return {s:today,e:D(yr,m1+1,0),exact:false,now:true};
+ const y=m>m1?yr+1:yr;return {s:D(y,m0,1),e:D(y,m1+1,0),exact:false};};
+const evTx=ev=>ev.tx[L()]||ev.tx.de;
+const evWhen=(ev,o)=>{const x=evTx(ev);if(!o.exact)return x[3];
+ return +o.s===+o.e?`${WD[o.s.getDay()]}, ${fmt(o.s)} ${o.s.getFullYear()}`:`${fmt(o.s)} – ${fmt(o.e)} ${o.e.getFullYear()}`;};
+const inDays=o=>{if(!o.exact)return o.always?t('laufend'):o.now?t('jetzt'):'';const d=days(today,o.s);
+ return o.s<=today&&o.e>=today?t('heute'):d===1?t('morgen'):`${t('in')} ${d} ${t('Tagen')}`;};
+const STAR='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17 6.6 19.9l1.1-6.1L3.2 9.6l6.1-.8z"/></svg>';
+function renderCal(){
+ document.getElementById('cal-filter').innerHTML=CATS.map(([k,n])=>`<button type="button" data-cat="${k}" aria-pressed="${k===calCat}">${t(n)}</button>`).join('');
+ const list=CAL.map(ev=>({ev,o:occ(ev)})).sort((a,b)=>(a.o.always?1:0)-(b.o.always?1:0)||a.o.s-b.o.s);
+ document.getElementById('cal').innerHTML=list.map(({ev,o})=>{const x=evTx(ev);
+  const big=o.exact?`<b>${o.s.getDate()}</b><small>${MSHORT[o.s.getMonth()]}</small>`:o.always?`<b>★</b><small>${t('immer')}</small>`:`<b>${MSHORT[(ev.approx[0]-1)]}</b><small>${o.s.getFullYear()}</small>`;
+  return `<div class="e-card ${calCat!=='all'&&ev.cat!==calCat?'hide':''}" role="button" tabindex="0" data-ev="${ev.id}" data-fav-id="ev:${ev.id}"><div class="cal-date">${big}</div><div><h3>${x[0]}</h3><p>${x[1]}</p><div class="e-meta"><span class="cat ${ev.cat}">${t(CATS.find(c=>c[0]===ev.cat)[1])}</span><span class="soon">${evWhen(ev,o)}${inDays(o)?' · '+inDays(o):''}</span></div></div></div>`;}).join('');
+ window.STANS&&window.STANS.decorate&&window.STANS.decorate();}
+function openEvent(id){const ev=CAL.find(e=>e.id===id);if(!ev)return;const x=evTx(ev),o=occ(ev);
+ const fav=window.STANS&&window.STANS.isFav('ev:'+id);
+ document.getElementById('ev-body').innerHTML=`<div class="ev-hero"><div class="m-head" style="margin:0"><span class="eyebrow">${t(CATS.find(c=>c[0]===ev.cat)[1])}</span><button type="button" class="x" data-close aria-label="${t('Schliessen')}">✕</button></div><h2>${x[0]}</h2><div>${x[1]}</div></div>
+  <dl class="ev-facts"><dt>${t('Wann')}</dt><dd>${evWhen(ev,o)}${inDays(o)?' · '+inDays(o):''}</dd><dt>${t('Wo')}</dt><dd>${x[2]}</dd></dl>
+  <div class="ev-body"><p>${x[4]}</p><h3>${t('Höhepunkte')}</h3><ul>${x[5].map(l=>`<li>${l}</li>`).join('')}</ul><p class="did" style="padding:10px 14px;border-radius:10px;background:var(--gold-soft)"><b style="color:var(--gold)">${t('Tipp')}:</b> ${x[6]}</p></div>
+  <div class="ev-actions"><a class="btn" href="${ev.link}" target="_blank" rel="noopener">${t('Mehr Infos')} ↗</a><button type="button" class="btn ghost" data-fav-toggle="ev:${ev.id}" aria-pressed="${!!fav}">${fav?'★ '+t('Gespeichert'):'☆ '+t('Merken')}</button></div>`;
+ const dlg=document.getElementById('ev-modal');dlg.dataset.id=id;if(!dlg.open)dlg.showModal();}
+document.getElementById('cal-filter').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;calCat=b.dataset.cat;
+ document.querySelectorAll('#cal-filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ let i=0;document.querySelectorAll('#cal .e-card').forEach(c=>{const ev=CAL.find(v=>v.id===c.dataset.ev);const show=calCat==='all'||ev.cat===calCat;
+  c.classList.toggle('hide',!show);c.classList.remove('show');if(show){void c.offsetWidth;c.style.animationDelay=`${i++*50}ms`;c.classList.add('show');}});});
+document.getElementById('cal').addEventListener('click',e=>{if(e.target.closest('.star-btn'))return;const c=e.target.closest('.e-card');if(c)openEvent(c.dataset.ev);});
+document.getElementById('cal').addEventListener('keydown',e=>{const c=e.target.closest('.e-card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openEvent(c.dataset.ev);}});
+window.STANS=Object.assign(window.STANS||{},{openEvent,evTitle:id=>{const ev=CAL.find(e=>e.id===id);return ev?evTx(ev)[0]:id;},
+ evCat:id=>{const ev=CAL.find(e=>e.id===id);return ev?t(CATS.find(c=>c[0]===ev.cat)[1]):'';}});
+function renderAll(){setArrays();renderNext();const y=curYear||y0;curYear=null;renderYear(y);renderSchool();renderCal();tickAll();
+ const dlg=document.getElementById('ev-modal');if(dlg.open&&dlg.dataset.id)openEvent(dlg.dataset.id);}addEventListener('langchange',renderAll);
+renderAll();
 
 // ---- animations ----
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -778,7 +1287,7 @@ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(o
 if(!reduce&&'IntersectionObserver' in window){
  document.documentElement.classList.add('anim');
  // reveal on scroll with a small stagger inside each group
- const groups=['.head','.prose>*','.facts','.ev','.sight','.hol-top','.table-wrap','.bar-wrap','.fe','.e','.tr','.tips>div','.u','footer .wrap>*'];
+ const groups=['.head','.prose>*','.facts','.ev','.sight','.hol-top','.table-wrap','.bar-wrap','.fe','.e-card','.wx-now','.sh-card','.tr','.tips>div','.u','footer .wrap>*'];
  groups.forEach(sel=>{let prev=null,i=0;document.querySelectorAll(sel).forEach(el=>{if(el.parentElement!==prev){prev=el.parentElement;i=0;}el.classList.add('rv');el.style.transitionDelay=`${Math.min(i++,6)*80}ms`;});});
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
  document.querySelectorAll('.rv,.tl').forEach(el=>io.observe(el));
@@ -793,6 +1302,147 @@ if(!reduce&&'IntersectionObserver' in window){
  const tw=document.querySelector('.table-wrap');
  if(tw)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){if(!document.getElementById('hol').classList.contains('played'))playRows();o.disconnect();}},{threshold:.15}).observe(tw);
 }
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const t=s=>window.t(s),L=()=>window.LANG;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LOC=()=>({de:'de-CH',en:'en-GB',ru:'ru-RU'})[L()];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+
+/* ===== favourites: ids are fixed before any translation ===== */
+$$('.sight').forEach(s=>{const h=s.querySelector('h3');if(h)s.dataset.favId='sight:'+h.textContent.trim();});
+let favs=[];try{favs=JSON.parse(localStorage.getItem('stans-favs')||'[]')||[];}catch(e){}
+const isFav=id=>favs.includes(id);
+const STAR='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17 6.6 19.9l1.1-6.1L3.2 9.6l6.1-.8z"/></svg>';
+function decorate(){$$('[data-fav-id]').forEach(el=>{let b=el.querySelector(':scope>.star-btn');
+  if(!b){b=document.createElement('button');b.type='button';b.className='star-btn';b.innerHTML=STAR;el.appendChild(b);}
+  const on=isFav(el.dataset.favId);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',t(on?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen'));b.dataset.fav=el.dataset.favId;});
+ const c=$('#fav-count');c.textContent=favs.length;c.hidden=!favs.length;}
+function toggleFav(id){favs=isFav(id)?favs.filter(x=>x!==id):[...favs,id];try{localStorage.setItem('stans-favs',JSON.stringify(favs));}catch(e){}
+ decorate();const c=$('#fav-count');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+ $$(`[data-fav-toggle="${id}"]`).forEach(b=>{const on=isFav(id);b.setAttribute('aria-pressed',String(on));b.textContent=on?'★ '+t('Gespeichert'):'☆ '+t('Merken');});
+ if($('#fav-modal').open)renderFavs();}
+document.addEventListener('click',e=>{const s=e.target.closest('.star-btn');if(s){e.preventDefault();e.stopPropagation();toggleFav(s.dataset.fav);if(!reduce){s.classList.remove('burst');void s.offsetWidth;s.classList.add('burst');}return;}
+ const ft=e.target.closest('[data-fav-toggle]');if(ft)toggleFav(ft.dataset.favToggle);},true);
+function goTo(el){if(!el)return;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+ if(el.classList.contains('ev')){el.classList.add('open');el.setAttribute('aria-expanded','true');}
+ el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
+function renderFavs(){const box=$('#fav-list');
+ if(!favs.length){box.innerHTML=`<div class="fav-empty"><div class="big">☆</div><b>${t('Noch keine Favoriten')}</b><span>${t('Tippen Sie auf den Stern bei Sehenswürdigkeiten oder Anlässen.')}</span></div>`;return;}
+ box.innerHTML=favs.map(id=>{let title=id,kind='';
+  if(id.startsWith('ev:')){title=window.STANS.evTitle(id.slice(3));kind=t('Anlass')+' · '+window.STANS.evCat(id.slice(3));}
+  else{const el=$(`[data-fav-id="${CSS.escape(id)}"]`);title=el?el.querySelector('h3').textContent:id.slice(6);kind=t('Sehenswürdigkeit');}
+  return `<div class="fav-item"><button type="button" class="go" data-go="${esc(id)}"><small>${esc(kind)}</small><b>${esc(title)}</b></button><button type="button" class="x" data-rm="${esc(id)}" aria-label="${t('Entfernen')}">✕</button></div>`;}).join('');}
+$('#fav-list').addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){toggleFav(rm.dataset.rm);return;}
+ const go=e.target.closest('[data-go]');if(!go)return;const id=go.dataset.go;$('#fav-modal').close();
+ if(id.startsWith('ev:'))window.STANS.openEvent(id.slice(3));else goTo($(`[data-fav-id="${CSS.escape(id)}"]`));});
+$('#btn-fav').addEventListener('click',()=>{renderFavs();$('#fav-modal').showModal();});
+window.STANS=Object.assign(window.STANS||{},{decorate,isFav});
+
+/* ===== dialogs: close button + click on backdrop ===== */
+$$('dialog.modal').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close();}));
+
+/* ===== static text translation ===== */
+$$('#next,#hol,#fnext,#bar,#ferien').forEach(el=>el.setAttribute('data-dyn',''));
+const nodes=[];
+(()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;const p=n.parentElement;return !p||p.closest('script,style,svg,[data-dyn],.hero h1,.stat b')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+ let n;while((n=w.nextNode())){const m=n.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);nodes.push({n,pre:m[1],de:m[2].replace(/\s+/g,' '),post:m[3]});}})();
+const attrEls=$$('[aria-label],[title]').filter(el=>!el.closest('[data-dyn],svg')).map(el=>({el,a:el.getAttribute('aria-label'),ti:el.getAttribute('title')}));
+function applyStatic(){for(const x of nodes){const v=x.pre+t(x.de)+x.post;if(x.n.nodeValue!==v)x.n.nodeValue=v;}
+ for(const x of attrEls){if(x.a)x.el.setAttribute('aria-label',t(x.a));if(x.ti)x.el.setAttribute('title',t(x.ti));}
+ document.title=t('Stans · Nidwalden');$('#s-in').placeholder=t('Suchen …');
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===L())));}
+function setLang(lg,anim){if(lg===L()&&anim)return;window.LANG=lg;root.lang=lg==='de'?'de-CH':lg;try{localStorage.setItem('stans-lang',lg);}catch(e){}
+ const run=()=>{applyStatic();dispatchEvent(new Event('langchange'));decorate();renderWeather();};
+ if(anim&&!reduce){root.classList.add('lang-fade','lang-out');setTimeout(()=>{run();root.classList.remove('lang-out');},200);}else run();}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+addEventListener('langchange',()=>{if($('#search-modal').open)doSearch();});
+
+/* ===== theme ===== */
+const darkNow=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+$('#btn-theme').addEventListener('click',()=>{const th=darkNow()?'light':'dark';root.dataset.theme=th;try{localStorage.setItem('stans-theme',th);}catch(e){}});
+
+/* ===== mobile menu ===== */
+const links=$('.links'),burger=$('#btn-menu');
+const setMenu=o=>{links.classList.toggle('open',o);burger.setAttribute('aria-expanded',String(o));};
+burger.addEventListener('click',e=>{e.stopPropagation();setMenu(!links.classList.contains('open'));});
+links.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav'))setMenu(false);});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+
+/* ===== search ===== */
+const fold=s=>[...s].map(c=>(c.normalize('NFD').replace(/[̀-ͯ]/g,'')||c)[0]).join('').toLowerCase();
+const SEL='main h2,main h3,main p,main li,main dd,#cal .e-card,#hol tr,.fe,a.tr,a.u';
+let hits=[],sel=0;
+function doSearch(){const q=$('#s-in').value.trim(),box=$('#s-res');
+ if(q.length<2){box.innerHTML=`<div class="s-empty">${t('Tippen Sie, um die Seite zu durchsuchen')}</div>`;hits=[];return;}
+ const fq=fold(q),seen=new Set();hits=[];
+ for(const el of $$(SEL)){if(el.closest('.e-card')&&!el.matches('.e-card'))continue;if(el.closest('.fe,a.tr,a.u')&&!el.matches('.fe,a.tr,a.u'))continue;
+  const txt=el.textContent.replace(/\s+/g,' ').trim();const i=fold(txt).indexOf(fq);if(i<0||seen.has(txt))continue;seen.add(txt);
+  const sec=el.closest('section');const head=sec?sec.querySelector('.head h2'):null;
+  const title=/^H[23]$/.test(el.tagName)||el.matches('.e-card');
+  hits.push({el,txt,i,sec:head?head.textContent:'Stans',title});}
+ hits.sort((a,b)=>b.title-a.title);hits=hits.slice(0,14);sel=0;
+ if(!hits.length){box.innerHTML=`<div class="s-empty">${t('Keine Treffer für')} «${esc(q)}»</div>`;return;}
+ box.innerHTML=hits.map((h,k)=>{const a=Math.max(0,h.i-50),pre=(a>0?'…':'')+h.txt.slice(a,h.i),m=h.txt.slice(h.i,h.i+q.length),post=h.txt.slice(h.i+q.length,h.i+q.length+110);
+  return `<button type="button" class="s-hit${k===0?' sel':''}" data-k="${k}"><small>${esc(h.sec)}</small><span>${esc(pre)}<mark>${esc(m)}</mark>${esc(post)}</span></button>`;}).join('');}
+function pick(k){const h=hits[k];if(!h)return;$('#search-modal').close();
+ const card=h.el.closest('.e-card');if(card){window.STANS.openEvent(card.dataset.ev);return;}
+ goTo(h.el.closest('.ev,.sight,.fe,tr,.tr,.u,.facts')||h.el);}
+const openSearch=()=>{setMenu(false);$('#search-modal').showModal();$('#s-in').select();doSearch();};
+$('#btn-search').addEventListener('click',openSearch);
+$('#s-in').addEventListener('input',doSearch);
+$('#s-res').addEventListener('click',e=>{const b=e.target.closest('.s-hit');if(b)pick(+b.dataset.k);});
+$('#s-in').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const bs=$$('.s-hit');if(!bs.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle('sel',i===sel));bs[sel].scrollIntoView({block:'nearest'});}
+ else if(e.key==='Enter'){e.preventDefault();pick(sel);}});
+addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+ if((e.key==='/'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openSearch();}});
+
+/* ===== live weather (Open-Meteo, no key) + Stanserhorn status ===== */
+const WMO={0:['☀️','Klar'],1:['🌤️','Überwiegend klar'],2:['⛅','Teilweise bewölkt'],3:['☁️','Bedeckt'],45:['🌫️','Nebel'],48:['🌫️','Nebel mit Raureif'],
+ 51:['🌦️','Leichter Nieselregen'],53:['🌦️','Nieselregen'],55:['🌧️','Starker Nieselregen'],56:['🌧️','Gefrierender Nieselregen'],57:['🌧️','Gefrierender Nieselregen'],
+ 61:['🌧️','Leichter Regen'],63:['🌧️','Regen'],65:['🌧️','Starker Regen'],66:['🌧️','Gefrierender Regen'],67:['🌧️','Gefrierender Regen'],
+ 71:['🌨️','Leichter Schneefall'],73:['🌨️','Schneefall'],75:['❄️','Starker Schneefall'],77:['🌨️','Schneegriesel'],
+ 80:['🌦️','Regenschauer'],81:['🌧️','Kräftige Regenschauer'],82:['⛈️','Heftige Regenschauer'],85:['🌨️','Schneeschauer'],86:['❄️','Starke Schneeschauer'],
+ 95:['⛈️','Gewitter'],96:['⛈️','Gewitter mit Hagel'],99:['⛈️','Gewitter mit Hagel']};
+const wmo=(c,day=1)=>{const w=WMO[c]||['🌡️','Wetter'];return [(!day&&c<=1)?'🌙':w[0],t(w[1])];};
+let WX=null,SUM=null,wxErr=false,wxTime=null;
+const SEASON_2027=new Date(2027,3,10); // season start announced on stanserhorn.ch
+function seasonStatus(now,gust){const y=now.getFullYear();
+ const start=y===2027?SEASON_2027:new Date(y,3,10),end=new Date(y,10,15,23,59);
+ if(now<start||now>end){const next=now<start?start:(y+1===2027?SEASON_2027:new Date(y+1,3,10));
+  const d=Math.ceil((next-now)/864e5);return {cls:'off',title:t('Winterpause'),text:`${t('Saisonstart am')} ${next.toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})} · ${t('noch')} ${d} ${t('Tage')}`};}
+ const h=now.getHours()+now.getMinutes()/60;
+ if(h<8.5||h>17.5)return {cls:'off',title:t('Ausserhalb der Betriebszeit'),text:t('Saison läuft · Bahnen fahren tagsüber gemäss Fahrplan')};
+ if(gust!=null&&gust>=70)return {cls:'warn',title:t('Starker Wind am Gipfel'),text:t('Betrieb kann eingeschränkt sein')};
+ return {cls:'ok',title:t('Saison läuft'),text:t('Bahnen fahren gemäss Fahrplan')};}
+function renderWeather(){const now=$('#wx-now'),sh=$('#sh-card'),dd=$('#wx-days');
+ if(wxErr&&!WX){now.innerHTML=`<div class="wx-err">${t('Wetterdaten konnten nicht geladen werden.')} <button type="button" class="btn" id="wx-retry">${t('Erneut versuchen')}</button></div>`;$('#wx-retry').onclick=loadWeather;}
+ const st=seasonStatus(new Date(),SUM?SUM.current.wind_gusts_10m:null);
+ sh.innerHTML=`<span class="eyebrow">${t('Stanserhorn-Bahn')}</span><div class="st"><span class="dot ${st.cls}"></span>${st.title}</div><div style="color:var(--muted);font-size:.92rem">${st.text}</div>`+
+  (SUM?`<div class="row"><span>${t('Gipfel (1898 m)')}</span><b>${wmo(SUM.current.weather_code,SUM.current.is_day)[0]} ${Math.round(SUM.current.temperature_2m)}°C</b></div><div class="row"><span>${t('Wind am Gipfel')}</span><b>${Math.round(SUM.current.wind_speed_10m)} km/h · ${t('Böen')} ${Math.round(SUM.current.wind_gusts_10m)}</b></div><div class="row"><span>${t('Wetter am Gipfel')}</span><b>${wmo(SUM.current.weather_code,SUM.current.is_day)[1]}</b></div>`:'')+
+  `<a class="btn" href="https://www.stanserhorn.ch" target="_blank" rel="noopener">${t('Live-Status auf stanserhorn.ch')} ↗</a>`;
+ if(!WX)return;const c=WX.current,[ic,desc]=wmo(c.weather_code,c.is_day);
+ now.innerHTML=`<div class="ico" aria-hidden="true">${ic}</div><div><div class="eyebrow" style="color:rgba(255,255,255,.85)">${t('Stans jetzt')}</div><div class="t">${Math.round(c.temperature_2m)}°</div></div><div class="d">${desc}</div>
+  <div class="meta"><span>${t('Gefühlt')} ${Math.round(c.apparent_temperature)}°</span><span>${t('Wind')} ${Math.round(c.wind_speed_10m)} km/h</span><span>${t('Feuchte')} ${Math.round(c.relative_humidity_2m)}%</span><span>↑ ${WX.daily.sunrise[0].slice(11)} · ↓ ${WX.daily.sunset[0].slice(11)}</span></div>
+  <div class="upd">${t('Aktualisiert')} ${wxTime.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}</div>`;
+ const d=WX.daily;dd.innerHTML=d.time.map((ds,i)=>{const dt=new Date(ds+'T12:00');const [di,dsc]=wmo(d.weather_code[i]);
+  const name=i===0?t('Heute'):dt.toLocaleDateString(LOC(),{weekday:'short'});
+  return `<div class="wx-day${i===0?' today':''}" style="animation-delay:${i*60}ms" title="${esc(dsc)}"><small>${name}</small><small>${dt.toLocaleDateString(LOC(),{day:'numeric',month:'numeric'})}</small><div class="i" aria-hidden="true">${di}</div><b>${Math.round(d.temperature_2m_max[i])}° <span>${Math.round(d.temperature_2m_min[i])}°</span></b><div class="rain">💧 ${d.precipitation_probability_max[i]??0}%</div></div>`;}).join('');}
+async function loadWeather(){try{
+  const [a,b]=await Promise.all([
+   fetch('https://api.open-meteo.com/v1/forecast?latitude=46.958&longitude=8.366&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Europe%2FZurich&forecast_days=7').then(r=>{if(!r.ok)throw 0;return r.json();}),
+   fetch('https://api.open-meteo.com/v1/forecast?latitude=46.929&longitude=8.340&elevation=1898&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m,is_day&timezone=Europe%2FZurich').then(r=>r.ok?r.json():null).catch(()=>null)]);
+  WX=a;SUM=b;wxErr=false;wxTime=new Date();}catch(e){wxErr=true;}
+ renderWeather();}
+loadWeather();setInterval(loadWeather,10*60*1000);
+
+/* ===== start ===== */
+decorate();
+setLang(L(),false);
 })();
 </script>
 
