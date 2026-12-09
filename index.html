@@ -187,6 +187,58 @@ tr.is-next td{background:var(--gold-soft)}
 footer{background:var(--ink);color:var(--snow);padding-block:40px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer p{color:var(--snow);opacity:.75;font-size:.88rem;max-width:70ch}
+
+/* SBB travel links */
+a.tr{text-decoration:none;color:var(--ink);position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.tr .route{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--red-ink);font-weight:600;display:flex;align-items:center;gap:8px}
+.tr .go{font-style:normal;font-weight:600;font-size:.88rem;color:var(--red);margin-top:8px;display:inline-flex;gap:6px}
+.tr .go span{transition:transform .25s ease}
+a.tr:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 14px 30px -18px rgba(200,16,46,.55)}
+a.tr:hover .go span{transform:translateX(5px)}
+a.tr::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+a.tr:hover::after{transform:scaleX(1)}
+.train{display:inline-block;position:relative;width:34px;height:2px;background:currentColor;opacity:.5}
+.train::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:3px;background:var(--red)}
+a.tr:hover .train::after{animation:chug .9s ease-in-out infinite alternate}
+@keyframes chug{from{left:0}to{left:24px}}
+
+/* scroll progress */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:50;pointer-events:none}
+.links a.active{color:var(--ink);background:var(--snow)}
+
+/* hero motion */
+.hero h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(60%) rotate(4deg);opacity:0}to{transform:none;opacity:1}}
+.hero .eyebrow,.hero .sub{animation:fadeUp .9s .5s ease both}
+.hero .sub{animation-delay:.7s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cl{animation:drift linear infinite}
+.c1{animation-duration:70s;transform:translate(-200px,70px)}
+.c2{animation-duration:95s;animation-delay:-40s;transform:translate(-200px,130px)}
+.c3{animation-duration:60s;animation-delay:-20s;transform:translate(-200px,40px)}
+@keyframes drift{from{translate:-220px 0}to{translate:1500px 0}}
+.sun{animation:glow 6s ease-in-out infinite alternate;transform-origin:1010px 90px}
+@keyframes glow{from{transform:scale(1);opacity:.14}to{transform:scale(1.25);opacity:.26}}
+.bd{animation:fly 26s linear infinite}
+.b1{transform:translate(-40px,150px)}
+.b2{animation-delay:-9s;transform:translate(-40px,120px)}
+@keyframes fly{0%{translate:0 0}25%{translate:330px -18px}50%{translate:660px 6px}75%{translate:990px -14px}100%{translate:1320px 0}}
+.mtn-back,.hero .wrap{will-change:transform}
+
+/* scroll reveal */
+.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.anim .rv.in{opacity:1;transform:none}
+.anim .tl::before{transform:scaleY(0);transform-origin:top;transition:transform 1.4s ease}
+.anim .tl.in::before{transform:scaleY(1)}
+.anim .ev::before{transform:scale(0);transition:transform .5s .2s cubic-bezier(.3,1.6,.5,1)}
+.anim .ev.in::before{transform:scale(1)}
+.sight,.fe,.u,.facts{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.sight:hover,.fe:hover,.u:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(21,32,43,.5)}
+.next .cd{animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.stat b{transition:color .3s}
+.stat:hover b{color:var(--red-ink)}
+@media (prefers-reduced-motion: reduce){.anim .rv,.anim .tl::before,.anim .ev::before{opacity:1!important;transform:none!important}.cl,.bd,.sun{display:none}}
 </style>
 
 </head>
@@ -217,7 +269,17 @@ footer p{color:var(--snow);opacity:.75;font-size:.88rem;max-width:70ch}
     <p class="sub">Der Hauptort des Kantons Nidwalden: barocke Pfarrkirche am Dorfplatz, Winkelried-Denkmal und das Stanserhorn mit der offenen CabriO-Bahn. 15 Minuten mit dem Zug ab Luzern.</p>
   </div>
   <svg class="hero-svg" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Silhouette des Stanserhorns mit Seilbahn über dem Dorf">
-    <polygon points="0,430 0,300 120,250 230,280 330,215 420,250 520,190 600,230 700,170 820,240 930,200 1040,260 1200,220 1200,430" fill="var(--m3)"/>
+    <g class="clouds" fill="#fff">
+      <g class="cl c1" opacity=".22"><ellipse cx="0" cy="0" rx="70" ry="16"/><ellipse cx="-24" cy="-12" rx="34" ry="18"/><ellipse cx="22" cy="-10" rx="28" ry="15"/></g>
+      <g class="cl c2" opacity=".16"><ellipse cx="0" cy="0" rx="90" ry="18"/><ellipse cx="-30" cy="-14" rx="40" ry="20"/><ellipse cx="30" cy="-12" rx="34" ry="17"/></g>
+      <g class="cl c3" opacity=".12"><ellipse cx="0" cy="0" rx="56" ry="12"/><ellipse cx="-14" cy="-9" rx="26" ry="13"/></g>
+    </g>
+    <circle class="sun" cx="1010" cy="90" r="34" fill="#fff" opacity=".18"/>
+    <g class="birds" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7">
+      <path class="bd b1" d="M0 0 q6 -6 12 0 q6 -6 12 0"/>
+      <path class="bd b2" d="M0 0 q5 -5 10 0 q5 -5 10 0"/>
+    </g>
+    <g class="mtn-back"><polygon points="0,430 0,300 120,250 230,280 330,215 420,250 520,190 600,230 700,170 820,240 930,200 1040,260 1200,220 1200,430" fill="var(--m3)"/></g>
     <polygon points="0,430 0,370 140,340 300,300 470,230 600,170 690,130 742,108 790,130 860,170 960,240 1080,300 1200,330 1200,430" fill="var(--m2)"/>
     <line x1="190" y1="392" x2="742" y2="116" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/>
     <g class="cab"><rect x="-14" y="-6" width="28" height="13" rx="3" fill="#fff"/><rect x="-11" y="-12" width="22" height="5" rx="2" fill="#fff" opacity=".75"/></g>
@@ -334,10 +396,10 @@ footer p{color:var(--snow);opacity:.75;font-size:.88rem;max-width:70ch}
 <section id="travel"><div class="wrap">
   <div class="head"><span class="eyebrow">Anreise</span><h2>So kommen Sie nach Stans</h2><p class="lead">Stans liegt an der Zentralbahn-Linie Luzern–Engelberg. Die Züge fahren im Halbstundentakt, und der Bahnhof ist nur zwei Gehminuten vom Dorfplatz entfernt.</p></div>
   <div class="travel">
-    <div class="tr"><b>ca. 15 Min.</b><span>Luzern → Stans, Zentralbahn</span></div>
-    <div class="tr"><b>ca. 40 Min.</b><span>Stans → Engelberg (Titlis)</span></div>
-    <div class="tr"><b>ca. 1 Std. 15</b><span>Zürich → Stans, umsteigen in Luzern</span></div>
-    <div class="tr"><b>A2</b><span>Autobahn, Ausfahrt Stans-Nord / Stans-Süd</span></div>
+    <a class="tr sbb" href="https://www.sbb.ch/de?von=Luzern&amp;nach=Stans" target="_blank" rel="noopener"><span class="route">Luzern <i class="train" aria-hidden="true"></i> Stans</span><b>ca. 15 Min.</b><span>Zentralbahn, direkt</span><em class="go">Verbindung auf SBB.ch <span aria-hidden="true">→</span></em></a>
+    <a class="tr sbb" href="https://www.sbb.ch/de?von=Engelberg&amp;nach=Stans" target="_blank" rel="noopener"><span class="route">Engelberg <i class="train" aria-hidden="true"></i> Stans</span><b>ca. 40 Min.</b><span>Zentralbahn, direkt</span><em class="go">Verbindung auf SBB.ch <span aria-hidden="true">→</span></em></a>
+    <a class="tr sbb" href="https://www.sbb.ch/de?von=Z%C3%BCrich%20HB&amp;nach=Stans" target="_blank" rel="noopener"><span class="route">Zürich HB <i class="train" aria-hidden="true"></i> Stans</span><b>ca. 1 Std. 15</b><span>umsteigen in Luzern</span><em class="go">Verbindung auf SBB.ch <span aria-hidden="true">→</span></em></a>
+    <div class="tr"><span class="route">Mit dem Auto</span><b>A2</b><span>Autobahn, Ausfahrt Stans-Nord / Stans-Süd</span></div>
   </div>
   <div class="tips">
     <div><h3>Gut zu wissen</h3><ul>
@@ -361,6 +423,7 @@ footer p{color:var(--snow);opacity:.75;font-size:.88rem;max-width:70ch}
     <a class="u" href="https://www.schule-stans.ch/ferienplan" target="_blank" rel="noopener"><b>Schule Stans, Ferienplan</b><span>schule-stans.ch</span></a>
     <a class="u" href="https://www.stanserhorn.ch" target="_blank" rel="noopener"><b>Stanserhorn und CabriO</b><span>stanserhorn.ch</span></a>
     <a class="u" href="https://www.zentralbahn.ch" target="_blank" rel="noopener"><b>Zentralbahn, Fahrplan</b><span>zentralbahn.ch</span></a>
+    <a class="u" href="https://www.sbb.ch/de?nach=Stans" target="_blank" rel="noopener"><b>SBB Fahrplan nach Stans</b><span>sbb.ch</span></a>
     <a class="u" href="https://www.myswitzerland.com/de/reiseziele/stans/" target="_blank" rel="noopener"><b>Schweiz Tourismus</b><span>myswitzerland.com</span></a>
   </div>
 </div></section>
@@ -444,6 +507,41 @@ const EV=[
  ['Dezember','Advent und Weihnachten','Weihnachtsbeleuchtung am Dorfplatz, Adventskonzerte in der Kirche und Marktstände.'],
  ['April–November','Saison am Stanserhorn','Solange die Bahn fährt: Sonnenuntergangsfahrten, Abende am Feuer und Familientage auf dem Gipfel. Daten auf stanserhorn.ch.']];
 document.getElementById('events').innerHTML=EV.map(e=>`<div class="e"><span class="when">${e[0]}</span><div><h3>${e[1]}</h3><p>${e[2]}</p></div></div>`).join('');
+
+// ---- animations ----
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// hero title: letters rise one by one
+const h1=document.querySelector('.hero h1');
+if(h1&&!reduce){const t=h1.textContent;h1.setAttribute('aria-label',t);h1.innerHTML=[...t].map((c,i)=>`<span class="ch" aria-hidden="true" style="animation-delay:${.08*i}s">${c}</span>`).join('');}
+// scroll progress bar
+const bar=document.createElement('div');bar.className='progress';document.body.prepend(bar);
+// parallax for hero + progress + active nav link
+const back=document.querySelector('.mtn-back'),heroTxt=document.querySelector('.hero .wrap');
+const navLinks=[...document.querySelectorAll('.links a')];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+let ticking=false;
+function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ bar.style.transform=`scaleX(${h>0?y/h:0})`;
+ if(!reduce&&y<900){if(back)back.style.transform=`translateY(${y*.12}px)`;if(heroTxt)heroTxt.style.transform=`translateY(${y*.25}px)`;}
+ let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=s.id;});
+ navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+ ticking=false;}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});onScroll();
+if(!reduce&&'IntersectionObserver' in window){
+ document.documentElement.classList.add('anim');
+ // reveal on scroll with a small stagger inside each group
+ const groups=['.head','.prose>*','.facts','.ev','.sight','.hol-top','.table-wrap','.bar-wrap','.fe','.e','.tr','.tips>div','.u','footer .wrap>*'];
+ groups.forEach(sel=>{let prev=null,i=0;document.querySelectorAll(sel).forEach(el=>{if(el.parentElement!==prev){prev=el.parentElement;i=0;}el.classList.add('rv');el.style.transitionDelay=`${Math.min(i++,6)*80}ms`;});});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+ document.querySelectorAll('.rv,.tl').forEach(el=>io.observe(el));
+ // count-up numbers in the stats strip
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;so.unobserve(e.target);const b=e.target;const txt=b.textContent;const m=txt.match(/[\d\s]*\d(?:,\d+)?/);if(!m)return;
+  const raw=m[0];const dec=(raw.split(',')[1]||'').length;const target=parseFloat(raw.replace(/\s/g,'').replace(',','.'));const t0=performance.now(),dur=1400;
+  const f=v=>{let s=v.toFixed(dec).replace('.',',');if(raw.includes(' '))s=s.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return s;};
+  (function step(now){const p=Math.min((now-t0)/dur,1),k=1-Math.pow(1-p,3);b.textContent=txt.replace(raw,f(target*k));if(p<1)requestAnimationFrame(step);else b.textContent=txt;})(t0);
+ }),{threshold:.6});
+ document.querySelectorAll('.stat b').forEach(b=>so.observe(b));
+}
 })();
 </script>
 
