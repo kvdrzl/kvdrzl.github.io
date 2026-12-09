@@ -222,6 +222,23 @@ a.tr:hover .train::after{animation:chug .9s ease-in-out infinite alternate}
 .bd{animation:fly 26s linear infinite}
 .b1{transform:translate(-40px,150px)}
 .b2{animation-delay:-9s;transform:translate(-40px,120px)}
+.b3{animation-duration:30s;animation-delay:-4s;transform:translate(-20px,165px)}
+.b4{animation-duration:22s;animation-delay:-15s;transform:translate(-60px,95px)}
+/* plane + helicopter: short crossing inside a long cycle = "every now and then" */
+.plane{translate:1400px 0;animation:planeFly 42s linear 2s infinite}
+.plane-body{transform:translate(0,34px) scale(1.1);animation:planeBob 3s ease-in-out infinite alternate}
+@keyframes planeFly{0%{translate:1400px 30px}28%{translate:-160px 0}100%{translate:-160px 0}}
+@keyframes planeBob{from{transform:translate(0,34px) scale(1.1)}to{transform:translate(0,28px) scale(1.1)}}
+.prop{transform-box:fill-box;transform-origin:center;animation:prop .08s linear infinite alternate}
+@keyframes prop{from{transform:scaleY(1)}to{transform:scaleY(.2)}}
+.heli{translate:-200px 0;animation:heliFly 56s linear 14s infinite}
+.heli-body{transform:translate(0,150px) rotate(6deg);animation:heliBob 2.2s ease-in-out infinite alternate}
+@keyframes heliFly{0%{translate:-200px 20px}36%{translate:1400px -40px}100%{translate:1400px -40px}}
+@keyframes heliBob{from{transform:translate(0,150px) rotate(6deg)}to{transform:translate(0,144px) rotate(3deg)}}
+.rotor{transform-box:fill-box;transform-origin:center;animation:rotor .14s linear infinite alternate}
+@keyframes rotor{from{transform:scaleX(1)}to{transform:scaleX(.08)}}
+.trotor{transform-box:fill-box;transform-origin:center;animation:spin .25s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes fly{0%{translate:0 0}25%{translate:330px -18px}50%{translate:660px 6px}75%{translate:990px -14px}100%{translate:1320px 0}}
 .mtn-back,.hero .wrap{will-change:transform}
 
@@ -258,7 +275,7 @@ tr.is-next td.left{color:var(--red-ink);font-weight:600}
 .fe.now .live{color:var(--gold)}
 @media (max-width:520px){.clock{gap:4px}.clock .u2{min-width:48px}.clock .u2 b{font-size:1.5rem}.clock .sep{display:none}}
 .next .cd{animation:none}
-@media (prefers-reduced-motion: reduce){.anim .rv,.anim .tl::before,.anim .ev::before{opacity:1!important;transform:none!important}.cl,.bd,.sun{display:none}}
+@media (prefers-reduced-motion: reduce){.anim .rv,.anim .tl::before,.anim .ev::before{opacity:1!important;transform:none!important}.cl,.bd,.sun,.plane,.heli{display:none}}
 </style>
 
 </head>
@@ -296,8 +313,33 @@ tr.is-next td.left{color:var(--red-ink);font-weight:600}
     </g>
     <circle class="sun" cx="1010" cy="90" r="34" fill="#fff" opacity=".18"/>
     <g class="birds" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7">
-      <path class="bd b1" d="M0 0 q6 -6 12 0 q6 -6 12 0"/>
-      <path class="bd b2" d="M0 0 q5 -5 10 0 q5 -5 10 0"/>
+      <path class="bd b1" d="M0 0 Q6 -8 12 0 Q18 -8 24 0"><animate attributeName="d" dur=".55s" repeatCount="indefinite" values="M0 0 Q6 -8 12 0 Q18 -8 24 0;M0 0 Q6 6 12 0 Q18 6 24 0;M0 0 Q6 -8 12 0 Q18 -8 24 0"/></path>
+      <path class="bd b2" d="M0 0 Q5 -7 10 0 Q15 -7 20 0"><animate attributeName="d" dur=".5s" begin="-.2s" repeatCount="indefinite" values="M0 0 Q5 -7 10 0 Q15 -7 20 0;M0 0 Q5 5 10 0 Q15 5 20 0;M0 0 Q5 -7 10 0 Q15 -7 20 0"/></path>
+      <path class="bd b3" d="M0 0 Q4 -6 8 0 Q12 -6 16 0"><animate attributeName="d" dur=".45s" begin="-.1s" repeatCount="indefinite" values="M0 0 Q4 -6 8 0 Q12 -6 16 0;M0 0 Q4 4 8 0 Q12 4 16 0;M0 0 Q4 -6 8 0 Q12 -6 16 0"/></path>
+      <path class="bd b4" d="M0 0 Q5 -7 10 0 Q15 -7 20 0"><animate attributeName="d" dur=".6s" begin="-.3s" repeatCount="indefinite" values="M0 0 Q5 -7 10 0 Q15 -7 20 0;M0 0 Q5 5 10 0 Q15 5 20 0;M0 0 Q5 -7 10 0 Q15 -7 20 0"/></path>
+    </g>
+    <!-- Pilatus plane: flies right to left every now and then -->
+    <g class="plane" fill="#fff">
+      <g class="plane-body">
+        <path d="M-32 0 Q-34 -4 -26 -5 L22 -5 L32 -15 L37 -15 L35 -4 L37 1 L-24 3 Q-31 3 -32 0Z"/>
+        <path d="M-6 -1 L12 -1 L5 12 L-1 12Z" opacity=".85"/>
+        <path d="M26 -2 L35 -2 L33 3 L28 3Z" opacity=".75"/>
+        <path d="M-18 -4 L-6 -4 L-6 -1 L-18 -1Z" fill="var(--red)" opacity=".45"/>
+        <ellipse class="prop" cx="-34" cy="-1" rx="1.6" ry="8" opacity=".8"/>
+      </g>
+    </g>
+    <!-- helicopter: flies left to right, rotors spinning -->
+    <g class="heli" fill="#fff">
+      <g class="heli-body">
+        <rect x="-1.5" y="-16" width="3" height="6"/>
+        <rect class="rotor" x="-36" y="-18" width="72" height="2.4" rx="1.2"/>
+        <path d="M-14 -2 Q-14 -10 -2 -10 L6 -10 Q19 -10 19 0 Q19 6 8 6 L-10 6 Q-14 6 -14 -2Z"/>
+        <path d="M8 -8 Q17 -8 17 -1 L8 -1Z" fill="var(--red)" opacity=".45"/>
+        <rect x="-46" y="-5" width="34" height="3" rx="1.5"/>
+        <path d="M-48 -13 L-44 -13 L-42 -2 L-46 -2Z"/>
+        <circle class="trotor" cx="-46" cy="-6" r="5" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 3"/>
+        <path d="M-12 11 L15 11 M-7 6 L-7 11 M9 6 L9 11" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </g>
     </g>
     <g class="mtn-back"><polygon points="0,430 0,300 120,250 230,280 330,215 420,250 520,190 600,230 700,170 820,240 930,200 1040,260 1200,220 1200,430" fill="var(--m3)"/></g>
     <polygon points="0,430 0,370 140,340 300,300 470,230 600,170 690,130 742,108 790,130 860,170 960,240 1080,300 1200,330 1200,430" fill="var(--m2)"/>
